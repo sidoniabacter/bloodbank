@@ -12,7 +12,8 @@ give both versions.
 TODO: what must be installed, with versions (for example Docker Desktop, Git).
 
 - Web browser (Chrome, Firefox, Edge, Safari)
-- Optional: Node.js 18+ with npm (for running `npm test`)
+- Node.js 20.19+ and Corepack (for Vite, Yarn, and Playwright)
+- Yarn 4.18.1 (provided through Corepack)
 - Docker Desktop (for containerized development)
 - Git (optional, for version control)
 
@@ -22,33 +23,45 @@ TODO: what must be installed, with versions (for example Docker Desktop, Git).
 TODO: the commands that start the project
 TODO: the address where it opens (for example http://localhost:5173).
 
-### Direct file access:
+### Local development:
 ```
-Double-click login.html                                        (all OS)
-start login.html                                               (Windows CMD)
-start .\login.html                                             (Windows PowerShell)
-open login.html                                                (macOS Terminal)
-xdg-open login.html                                            (Linux Terminal)
+corepack yarn install
+corepack yarn dev --host 127.0.0.1
 ```
-Opens directly in the browser via `file://` protocol. No server required.
-No network address – the app runs from the local filesystem.
+Open **http://localhost:5173/** in your browser. The root redirects to the
+login page. Vite processes Tailwind CSS and Bootstrap Icons; do not open the
+HTML files through `file://`.
+
+### Browser tests:
+```sh
+corepack yarn test
+```
+Playwright starts the Vite server automatically, or reuses one already running.
+
+### Production preview:
+```sh
+corepack yarn build
+corepack yarn preview
+```
+Open **http://localhost:5173/** in your browser. The preview serves the
+production build from `dist/`, and the root redirects to the login page.
+Stop the development server first if it is already using port 5173. Playwright
+tests are separate; run `corepack yarn test` to execute them.
 
 ### Docker container:
 ```bash
 docker compose up -d                                  # Start container
+docker compose exec app yarn install                  # Install dependencies
 docker compose exec app yarn dev --host              # Start Vite server
 ```
-Opens at **http://localhost:5173** in your browser.
+Open **http://localhost:5173/** in your browser; it redirects to the login
+page. Run `corepack yarn test` from the host project folder to run Playwright
+tests.
 
 ---
 ## Stop
 
 TODO: the commands that stop it
-
-### Direct file access:
-```
-Close the browser tab.
-```
 
 ### Docker container:
 ```bash
@@ -60,14 +73,15 @@ docker compose down                                  # Stop and remove container
 
 TODO: problems that actually happened, each with its fix.
 
-### Direct file access:
-- If tests fail: Ensure Node.js and npm are installed, then run `npm install`
-- If CSS/JS doesn't load: Verify `login.css` exists in `/css/` and `login.js` exists in `/js/`, and that paths in login.html are correct
-- If page is blank: Check the browser console (F12) for 404 errors on CSS/JS files
+### Vite:
+- **Dependencies are missing**: Run `corepack yarn install` from the project root.
+- **Tailwind CSS or icons are missing**: Use the Vite URL instead of opening the HTML through `file://`.
+- **Port 5173 already in use**: Stop the other Vite process or run `docker compose down`.
 
 ### Docker container:
 - **Port 5173 already in use**: Run `docker compose down` first, then restart.
-- **404 Not Found**: Ensure `index.html` exists in the project root (renamed from `home.html`).
+- **404 Not Found**: Ensure `index.html` and `login.html` are in the project
+  root.
 - **Yarn errors in container**: Run `docker compose exec app yarn install` to reinstall dependencies.
 - **Docker Desktop not running**: Start Docker Desktop before running commands.
 - **Permission errors on Windows**: Docker isolates the environment; no admin rights needed inside containers.

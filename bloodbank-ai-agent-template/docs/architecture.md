@@ -7,10 +7,11 @@ parts talk to each other. Describe the shape, not every file.
 
 TODO: one line per part: what it is responsible for.
 
-- **Pages**: Root HTML files (login.html, home.html) – user-facing entry points
-- **Styles**: css/ directory – CSS files (login.css)
-- **Scripts**: js/ directory – JavaScript files (login.js)
+- **Pages**: Root HTML files (index.html, login.html) – Vite pages
+- **Styles**: css/ contains page styles; src/ imports Tailwind and icon styles
+- **Scripts**: js/ contains login behavior; src/main.js is the Vite entry point
 - **Tests**: tests/ directory – Playwright browser tests
+- **Build tooling**: Vite serves and builds the root HTML pages
 - **Documentation**: docs/ directory – Project knowledge and specifications
 - **Agent Skills**: .agents/skills/ directory – AI agent workspace skills
 
@@ -18,10 +19,11 @@ TODO: one line per part: what it is responsible for.
 
 TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 
-- Pages reference CSS and JS directly via `<link>` and `<script>` tags
-- No build step, server, or framework – open HTML files directly in browser
-- JS handles client-side validation and navigation
-- Tests run via Playwright against the static HTML files
+- Vite redirects the server root to login.html; successful login opens index.html
+- Pages load page-specific CSS and JavaScript and the shared src/main.js entry
+- Vite processes Tailwind CSS and Bootstrap Icons for development and builds
+- js/login.js handles client-side validation and navigation
+- Playwright tests the pages served by Vite
 
 ## Data
 

@@ -14,7 +14,7 @@ complete and stays short, every document in docs/ has its line in AGENTS.md
 and every line points to a file that exists, CLAUDE.md and
 .github/copilot-instructions.md point to AGENTS.md instead of copying it.
 
-The login and home-page browser tests run with `npm test` and are included in
+The login and index-page browser tests run with `yarn test` and are included in
 `bin/check`, so one command still answers "is it green?".
 
 ## Rules
@@ -24,30 +24,35 @@ The login and home-page browser tests run with `npm test` and are included in
 
 ## Project tests
 
-There is no automated browser test runner. To check the login prototype:
+The app must be served by Vite so Tailwind CSS and Bootstrap Icons are
+processed. To check the login prototype manually:
 
-1. Open `login.html` directly in a browser.
-2. Confirm **Login** is disabled while either field is empty and becomes
+1. Start the Vite development server with `yarn dev --host`.
+2. Open `http://localhost:5173/` in a browser and confirm it redirects to the
+   login page.
+3. Confirm **Login** is disabled while either field is empty and becomes
    enabled when both fields contain text.
-3. Enter a malformed e-mail address and a password, submit, and confirm an
+4. Enter a malformed e-mail address and a password, submit, and confirm an
    e-mail validation message appears next to the e-mail field.
-4. Enter a valid-formatted but incorrect e-mail or password, submit, and
+5. Enter a valid-formatted but incorrect e-mail or password, submit, and
    confirm a general error appears without leaving the page.
-5. Sign in with `donor@bloodbank.test` and `GiveLife2026`; confirm `home.html`
+6. Sign in with `donor@bloodbank.test` and `GiveLife2026`; confirm `index.html`
    opens.
-6. After an error appears, edit either field and confirm the error clears.
-7. Confirm the demo credentials are hidden initially, **Show demo account**
+7. After an error appears, edit either field and confirm the error clears.
+8. Confirm the demo credentials are hidden initially, **Show demo account**
    reveals them, and **Hide demo account** hides them again.
-8. Enter a password and toggle **Show password** / **Hide password**; confirm
+9. Enter a password and toggle **Show password** / **Hide password**; confirm
    the value stays unchanged and its visibility toggles.
 
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication.
 
-Run `npm test` to test login validation, credential handling, field-error
-clearing, demo-account disclosure, password visibility, navigation, and
-browser/page errors. The tests open `login.html` directly; no server is
-required.
+Run `yarn test` to test Tailwind and Bootstrap Icons loading, login validation,
+credential handling, field-error clearing, demo-account disclosure, password
+visibility, navigation, and browser/page errors. Playwright starts a dedicated
+Vite server on port 4174, or reuses one already running on that port.
+The suite verifies that `/` redirects to `/login.html` and that successful
+demo login opens `/index.html`.
 
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication. The tests do not represent production authentication.

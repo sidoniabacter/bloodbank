@@ -68,3 +68,51 @@ Rejected:
 
 - Docker-only approach: would break existing workflow for users without Docker or for simple file previews.
 - Direct-only approach: doesn't solve Windows Corepack permission errors and lacks dependency isolation.
+
+## 2026-11-06: Login as the server landing page
+
+Decision: Keep the login form in `login.html` and have the root `index.html` redirect to it.
+
+Why: Opening the server’s base URL should show login first. The cost is an extra redirect and maintaining two entry files.
+
+Rejected: Moving the login form into `index.html`; keeping the welcome screen as the root page would not meet the requested landing behavior.
+
+## 2026-11-06: Vite with Tailwind and Bootstrap Icons
+
+Decision: Use Vite to serve and build the pages with Tailwind CSS and Bootstrap Icons, while keeping Playwright as the browser test runner.
+
+Why: Vite processes the course styling tools, and Playwright continues testing the existing login behavior. The cost is requiring the Vite workflow instead of opening the HTML files directly.
+
+Rejected: Loading the pages directly from disk, because that bypasses Vite’s CSS processing.
+
+## 2026-11-06: Isolate Docker dependencies
+
+Decision: Give the app container its own `/app/node_modules` volume.
+
+Why: Container dependencies need Linux-compatible packages rather than the host’s Windows packages. The cost is installing packages inside the container as well.
+
+Rejected: Sharing the host’s `node_modules`, which caused missing native bindings and install errors.
+
+## 2026-11-06: Heart icon color
+
+Decision: Use Tailwind’s `text-white` utility for the heart-pulse icon on the login and home pages.
+
+Why: White contrasts with the burgundy background and matches the requested appearance; it ties the icon color to that background.
+
+Rejected: Black, because it has less contrast against the burgundy panel.
+
+## 2026-11-06: Separate server root from post-login page
+
+Decision: Redirect Vite’s server root (/) to login.html, keep the welcome page at index.html for successful login, and remove home.html.
+
+Why: The app should show login when opened from the server link while still having a destination after successful login. The cost is custom Vite middleware that must work in both development and preview.
+
+Rejected: Making index.html redirect to login, because successful login also needs to open index.html; keeping a separate home.html was unnecessary.
+
+## 2026-11-06: Blood Bank README guidance
+
+Decision: Keep the “Set up your project,” “What is inside,” and “Rules of thumb” sections in `README.md`, but tailor them to the current Blood Bank application.
+
+Why: The README should remain a useful entry point while accurately describing the app’s Vite workflow, project structure, testing, Docker option, and demo-login behavior. The cost is maintaining some setup guidance in both the README and the more detailed development and testing docs.
+
+Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this Blood Bank project; removing the three sections, because the project owner wanted to retain them.

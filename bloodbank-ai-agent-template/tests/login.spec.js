@@ -1,8 +1,4 @@
 const { expect, test } = require("@playwright/test");
-const path = require("node:path");
-const { pathToFileURL } = require("node:url");
-
-const loginUrl = pathToFileURL(path.resolve(__dirname, "../login.html")).href;
 
 let browserErrors;
 
@@ -14,11 +10,39 @@ test.beforeEach(async ({ page }) => {
       browserErrors.push(message.text());
     }
   });
-  await page.goto(loginUrl);
+  await page.goto("/");
 });
 
 test.afterEach(() => {
   expect(browserErrors).toEqual([]);
+});
+
+test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
+  await expect(page).toHaveURL(/\/login\.html$/);
+  await expect(
+    page.getByRole("heading", { name: "Sign in to your account" }),
+  ).toBeVisible();
+
+  const icon = page.locator(".brand .bi-heart-pulse");
+
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect
+    .poll(() =>
+      icon.evaluate((element) =>
+        getComputedStyle(element, "::before").fontFamily,
+      ),
+    )
+    .toContain("bootstrap-icons");
+
+  await page.goto("/index.html");
+  await expect(page.locator(".brand .bi-heart-pulse")).toHaveCSS(
+    "color",
+    "rgb(255, 255, 255)",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Welcome to Blood Bank" }),
+  ).toBeVisible();
 });
 
 test("enables Login only when both fields contain text", async ({ page }) => {
@@ -89,7 +113,7 @@ test("rejects malformed e-mail addresses inline", async ({ page }) => {
     "Enter a valid e-mail address, such as name@example.com.",
   );
   await expect(page.locator("#email")).toHaveAttribute("aria-invalid", "true");
-  await expect(page).toHaveURL(loginUrl);
+  await expect(page).toHaveURL(/\/login\.html$/);
 });
 
 test("shows and clears the incorrect-credentials message while staying on login", async ({
@@ -103,7 +127,7 @@ test("shows and clears the incorrect-credentials message while staying on login"
   await expect(message).toHaveText(
     "The e-mail address or password is incorrect.",
   );
-  await expect(page).toHaveURL(loginUrl);
+  await expect(page).toHaveURL(/\/login\.html$/);
 
   await page.getByLabel("E-mail address").fill("another@example.com");
   await expect(message).toBeHidden();
@@ -114,21 +138,19 @@ test("shows and clears the incorrect-credentials message while staying on login"
   await expect(message).toBeHidden();
 });
 
-test("signs in with the demo account and returns to login from home", async ({
+test("signs in with the demo account and returns to login from index", async ({
   page,
 }) => {
   await page.getByLabel("E-mail address").fill("DONOR@BloodBank.Test");
   await page.getByLabel("Password").fill("GiveLife2026");
   await page.getByRole("button", { name: "Login" }).click();
 
-  await expect(page).toHaveURL(
-    pathToFileURL(path.resolve(__dirname, "../index.html")).href,
-  );
+  await expect(page).toHaveURL(/\/index\.html$/);
   await expect(
     page.getByRole("heading", { name: "Welcome to Blood Bank" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Return to login" }).click();
-  await expect(page).toHaveURL(loginUrl);
+  await expect(page).toHaveURL(/\/login\.html$/);
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
