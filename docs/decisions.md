@@ -116,3 +116,11 @@ Decision: Keep the “Set up your project,” “What is inside,” and “Rules
 Why: The README should remain a useful entry point while accurately describing the app’s Vite workflow, project structure, testing, Docker option, and demo-login behavior. The cost is maintaining some setup guidance in both the README and the more detailed development and testing docs.
 
 Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this Blood Bank project; removing the three sections, because the project owner wanted to retain them.
+
+## 2026-11-13: Desktop and phone login mockups
+
+Decision: Keep the desktop and phone login mockups in the same Excalidraw file, using the same visual style and only shapes and text.
+
+Why: This keeps both screen layouts together for comparison and avoids adding code; the larger canvas may require more zooming and navigation.
+
+Rejected: It has not been rejected
