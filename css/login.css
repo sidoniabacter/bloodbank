@@ -120,6 +120,11 @@ input {
 
 .panel-note {
   color: var(--color-blush-note);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
 }
 
 .login-panel {
@@ -149,7 +154,8 @@ input {
   line-height: 1.6;
 }
 
-#login-form {
+#login-form,
+#admin-login-form {
   display: grid;
   gap: 20px;
 }
@@ -162,6 +168,24 @@ input {
 .field label {
   font-size: 0.9rem;
   font-weight: 650;
+}
+
+.field select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 15px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  outline: none;
+  color: var(--color-ink);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field select:focus-visible {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 14%, transparent);
 }
 
 .field input {
@@ -270,6 +294,11 @@ input {
   cursor: not-allowed;
 }
 
+.demo-account {
+  margin-top: 18px;
+  text-align: center;
+}
+
 .demo-note {
   display: grid;
   gap: 7px;
@@ -280,10 +309,31 @@ input {
   background: var(--color-cream);
   color: var(--color-demo-text);
   font-size: 0.82rem;
+  text-align: left;
 }
 
 .demo-note[hidden] {
   display: none;
+}
+
+.secondary-link {
+  display: block;
+  margin-top: 18px;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.secondary-link:hover {
+  color: var(--color-brand);
+}
+
+.secondary-link:focus-visible {
+  border-radius: 3px;
+  outline: 3px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
+  outline-offset: 4px;
 }
 
 .demo-toggle {
@@ -294,7 +344,7 @@ input {
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 700;
-  text-align: left;
+  text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

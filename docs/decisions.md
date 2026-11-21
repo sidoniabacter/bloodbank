@@ -18,13 +18,17 @@ one that replaces them.
 ## 2026-10-17: Demo credential visibility
 
 - Decision: Provide controls to reveal and hide the demo credentials and password.
+
 - Why: This keeps the demo details out of view until requested; it does not make the public demo credentials secure.
+
 - Rejected: No alternatives were recorded.
 
 ## 2026-10-22: Browser tests
 
 - Decision: Use the existing Playwright dependency to test the login and home-page behavior.
+
 - Why: It automates the documented checks without adding a dependency or requiring a server.
+
 - Rejected: A manual-only checklist; automated tests catch regressions more consistently.
 
 ## 2026-10-26: Decision Draft skill
@@ -42,7 +46,6 @@ one that replaces them.
 - Why: Ensures consistent, verifiable agent behavior across all tasks; the previous skills lacked guards at start, checklists with backward paths, and had some missing the guard-as-tool pattern, creating ambiguity and potential for misinterpretation. The cost was the time to rewrite all 7 skills.
 
 - Rejected:
-
   - Leave skills as-is: would perpetuate non-compliance and inconsistent agent behavior.
   - Update only some skills: would create a mixed environment where some tasks follow specs and others don't, leading to confusion.
 
@@ -53,7 +56,6 @@ one that replaces them.
 - Why: Docker container isolates the environment, avoiding Windows EPERM errors when Corepack tries to write to `C:\Program Files\nodejs`. This allows Yarn 4.18.1 and Vite to work correctly without admin rights. Cost: slightly more complex setup, but provides consistent cross-platform behavior.
 
 - Rejected:
-
   - Local Yarn install: blocked by EPERM errors on Windows Program Files directory.
   - Corepack enable on Windows: requires admin rights and fails with permission errors.
   - Global Yarn 1.x: conflicts with package.json's `packageManager` field requiring Yarn 4.18.1.
@@ -65,7 +67,6 @@ one that replaces them.
 - Why: Provides flexibility — direct access for quick testing/preview, Docker for consistent environment and dependency isolation (avoiding Windows Corepack permission issues). Cost: maintaining two methods in documentation.
 
 - Rejected:
-
   - Docker-only approach: would break existing workflow for users without Docker or for simple file previews.
   - Direct-only approach: doesn't solve Windows Corepack permission errors and lacks dependency isolation.
 
@@ -127,55 +128,52 @@ one that replaces them.
 
 ## 2026-11-21: Pages rendered through Vue components
 
-- Decision: Render index.html and login.html through Vue single-file
-  components (src/App.vue for the login page, src/Index.vue for the home
-  page), each with its own JS entry point (src/login.js, src/index.js),
-  leaving only <div id="app"></div> in the HTML pages.
+- Decision: Render index.html and login.html through Vue single-file components (src/App.vue for the login page, src/Index.vue for the home page), each with its own JS entry point (src/login.js, src/index.js), leaving only <div id="app"></div> in the HTML pages.
 
-- Why: Follows the Vue-Vite pattern from the task-list reference project;
-  markup, script, and page-specific styles live in one place per page, and
-  adding a future page means an HTML shell + entry + component, with no
-  markup duplication. The cost is that pages appear empty until Vue loads,
-  and browser rendering depends on Vite's pipeline.
+- Why: Follows the Vue-Vite pattern from the task-list reference project; markup, script, and page-specific styles live in one place per page, and adding a future page means an HTML shell + entry + component, with no markup duplication. The cost is that pages appear empty until Vue loads, and browser rendering depends on Vite's pipeline.
 
-- Rejected: A single src/App.vue that picks the page by location.pathname —
-  it was implemented first but does not scale, and component names stop
-  matching which page they serve; keeping static HTML and only appending
-  Vue behaviour would make the Vue integration pointless; porting
-  js/login.js into Vue — see the separate decision below.
+- Rejected: A single src/App.vue that picks the page by location.pathname — it was implemented first but does not scale, and component names stop matching which page they serve; keeping static HTML and only appending Vue behaviour would make the Vue integration pointless; porting js/login.js into Vue — see the separate decision below.
 
 ## 2026-11-21: js/login.js stays outside Vue
 
-- Decision: Keep js/login.js untouched and have it attach to the markup
-  rendered by the Vue component, instead of porting the login validation
-  into Vue reactivity.
+- Decision: Keep js/login.js untouched and have it attach to the markup rendered by the Vue component, instead of porting the login validation into Vue reactivity.
 
-- Why: The existing behaviour is known-good, and the 10 Playwright tests in
-  tests/login.spec.js check the ids of the elements this script binds to;
-  porting it would risk regressions for no prototype benefit. The cost is
-  that the DOM queries in js/login.js would silently bind nothing if a
-  module ever loads before Vue mounts.
+- Why: The existing behaviour is known-good, and the 10 Playwright tests in tests/login.spec.js check the ids of the elements this script binds to; porting it would risk regressions for no prototype benefit. The cost is that the DOM queries in js/login.js would silently bind nothing if a module ever loads before Vue mounts.
 
-- Rejected: Rewriting the validation in <script setup> with refs (more
-  idiomatic Vue, but a behavioural rewrite with regression risk); deleting
-  js/login.js, which would break the validation and the tests.
+- Rejected: Rewriting the validation in <script setup> with refs (more idiomatic Vue, but a behavioural rewrite with regression risk); deleting js/login.js, which would break the validation and the tests.
 
 ## 2026-11-21: Design tokens centralized in the Tailwind theme
 
-- Decision: Move the page colors and fonts into an @theme static block in
-  src/style.css and replace the hardcoded hex values in css/login.css with
-  var() references to those theme variables.
+- Decision: Move the page colors and fonts into an @theme static block in src/style.css and replace the hardcoded hex values in css/login.css with var() references to those theme variables.
 
-- Why: The brand accent was duplicated (it lived twice: as --accent in
-  css/login.css and as --color-brand in src/style.css); a single source of
-  truth for colors and fonts means one change propagates the visual
-  identity across all pages, and Tailwind utilities such as text-brand or
-  font-display become available. The cost is that css/login.css now depends
-  on src/style.css, and a brief unstyled flash is possible in development
-  before Tailwind finishes loading (the production build links the CSS
-  before first paint).
+- Why: The brand accent was duplicated (it lived twice: as --accent in css/login.css and as --color-brand in src/style.css); a single source of truth for colors and fonts means one change propagates the visual identity across all pages, and Tailwind utilities such as text-brand or font-display become available. The cost is that css/login.css now depends on src/style.css, and a brief unstyled flash is possible in development before Tailwind finishes loading (the production build links the CSS before first paint).
 
-- Rejected: Renaming style.css to main.css or theme.css, because style.css
-  is the standard name in Vite/Vue starter templates; leaving the hardcoded
-  hex values in css/login.css, which works but keeps the accent
-  duplication and makes future brand changes error-prone.
+- Rejected: Renaming style.css to main.css or theme.css, because style.css is the standard name in Vite/Vue starter templates; leaving the hardcoded hex values in css/login.css, which works but keeps the accent duplication and makes future brand changes error-prone.
+
+## 2026-11-21: Open role dropdown mockups
+
+- Decision: Add desktop and phone mockups of the open role dropdown, with Donator selected and “Patient” as an option.
+
+- Why: This matches the reference image and the requested spelling. The cost is that these mockups say “Patient” while the app still says “Pacient.”
+
+- Rejected: Use “Pacient” to match the app; the reference spelling was requested for these mockups.
+
+## 2026-11-21: Phone interaction-state mockups
+
+Decision: Add phone-sized counterparts for each desktop login interaction-state mockup.
+Why: This shows how the states fit the phone layout. The cost is a larger canvas and tighter spacing in some phone screens.
+Rejected: Keep the interaction states desktop-only; phone versions were requested.
+
+## 2026-11-21: Accurate default and mobile mockup layouts
+
+- Decision: Show demo details hidden on the initial login screens and reposition the admin phone controls inside its screen.
+- Why: This matches the app’s initial toggle state and keeps the mobile controls visible. The cost is adjusting existing mockup elements.
+- Rejected: Leave demo details visible by default or keep the misplaced controls; both would misrepresent the initial screens.
+
+## 2026-11-21: Separate login interaction states
+
+- Decision: Represent password visibility, demo-account reveal, invalid e-mail, and incorrect-credential results as separate donor and admin login screens.
+
+- Why: Each screen clearly shows one interaction result. The cost is more screens to navigate in the Excalidraw canvas.
+
+- Rejected: Combine the outcomes on the default login screens; that would obscure the distinct states. Home screens remained out of scope.

@@ -1,4 +1,30 @@
-<script setup></script>
+<script setup>
+import { onMounted } from "vue";
+
+const STORAGE_KEY = "bloodbank_role";
+
+onMounted(() => {
+  const roleSelect = document.querySelector("#role");
+  if (!roleSelect) return;
+
+  try {
+    const savedRole = window.localStorage.getItem(STORAGE_KEY);
+    if (savedRole) {
+      roleSelect.value = savedRole;
+    }
+  } catch {
+    // localStorage unavailable: the prototype keeps working without it.
+  }
+
+  roleSelect.addEventListener("change", () => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, roleSelect.value);
+    } catch {
+      // localStorage unavailable: the prototype keeps working without it.
+    }
+  });
+});
+</script>
 
 <template>
   <main class="page-shell">
@@ -28,6 +54,19 @@
         <p class="login-description">Enter your details to continue.</p>
 
         <form id="login-form" novalidate>
+          <div class="field">
+            <label for="role">I am logging in as</label>
+            <select
+              id="role"
+              name="role"
+              aria-label="Login role"
+            >
+              <option value="donator" selected>Donator</option>
+              <option value="pacient">Pacient</option>
+              <option value="apartinator">Apartinator</option>
+            </select>
+          </div>
+
           <div class="field">
             <label for="email">E-mail address</label>
             <input
@@ -94,6 +133,8 @@
           </button>
         </form>
 
+        <a class="secondary-link" href="admin-login.html">Sign in as admin</a>
+
         <section class="demo-account">
           <button
             class="demo-toggle"
@@ -110,9 +151,11 @@
             aria-label="Demo account details"
             hidden
           >
-            <strong>Demo account</strong>
-            <span>E-mail: <code>donor@bloodbank.test</code></span>
-            <span>Password: <code>GiveLife2026</code></span>
+            <strong>Demo accounts</strong>
+            <span>Donator: <code>donor@bloodbank.test</code></span>
+            <span>Pacient: <code>pacient@bloodbank.test</code></span>
+            <span>Apartinator: <code>apartinator@bloodbank.test</code></span>
+            <span>Password for all: <code>GiveLife2026</code></span>
             <small
               >This prototype checks credentials in your browser only.</small
             >

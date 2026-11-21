@@ -1,7 +1,9 @@
-const DEMO_ACCOUNT = {
-  email: "donor@bloodbank.test",
-  password: "GiveLife2026",
-};
+const DEMO_PASSWORD = "GiveLife2026";
+const DEMO_ACCOUNTS = [
+  { role: "Donator", email: "donor@bloodbank.test" },
+  { role: "Pacient", email: "pacient@bloodbank.test" },
+  { role: "Apartinator", email: "apartinator@bloodbank.test" },
+];
 
 const loginForm = document.querySelector("#login-form");
 const emailInput = document.querySelector("#email");
@@ -87,10 +89,11 @@ loginForm.addEventListener("submit", (event) => {
     return;
   }
 
-  if (
-    email.toLowerCase() === DEMO_ACCOUNT.email &&
-    passwordInput.value === DEMO_ACCOUNT.password
-  ) {
+  const demoAccount = DEMO_ACCOUNTS.find(
+    (account) => account.email === email.toLowerCase(),
+  );
+
+  if (demoAccount && passwordInput.value === DEMO_PASSWORD) {
     window.location.href = "/index.html";
     return;
   }

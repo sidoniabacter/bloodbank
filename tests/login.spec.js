@@ -156,6 +156,40 @@ test("signs in with the demo account and returns to login from index", async ({
   ).toBeVisible();
 });
 
+test("signs in with the pacient and apartinator demo accounts", async ({
+  page,
+}) => {
+  for (const email of ["pacient@bloodbank.test", "APARTINATOR@BloodBank.Test"]) {
+    await page.goto("/");
+    await page.getByLabel("E-mail address").fill(email);
+    await page.getByLabel("Password").fill("GiveLife2026");
+    await page.getByRole("button", { name: "Login" }).click();
+
+    await expect(page).toHaveURL(/\/index\.html$/);
+    await expect(
+      page.getByRole("heading", { name: "Welcome to Blood Bank" }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Return to login" }).click();
+    await expect(page).toHaveURL(/\/login\.html$/);
+  }
+});
+
+test("shows the picked role on the home page after signing in", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Login role" }).selectOption({
+    label: "Pacient",
+  });
+  await page.getByLabel("E-mail address").fill("donor@bloodbank.test");
+  await page.getByLabel("Password").fill("GiveLife2026");
+  await page.getByRole("button", { name: "Login" }).click();
+
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page.getByText("Signed in as:")).toBeVisible();
+  await expect(page.getByText("Signed in as:")).toContainText("Pacient");
+});
+
 test("reveals and hides the demo account details", async ({ page }) => {
   const toggle = page.getByRole("button", { name: "Show demo account" });
   const details = page.locator("#demo-details");

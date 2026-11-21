@@ -7,7 +7,7 @@ Bootstrap Icons. Playwright is used for browser tests. Give me the plan first.
 
 - No UI framework or application server. Use Vite to serve and build the pages;
   open them through the Vite development server.
-- The test account in `js/login.js` is not a real account.
+- The test accounts in `js/login.js` and `js/admin.js` are not real accounts.
 
 ## Structure
 
@@ -26,4 +26,5 @@ knowledge.
 - `docs/workflow.md`: before opening a pull request or release.
 - `docs/decisions.md`: before reopening a decision.
 - `docs/specs/`: read the relevant specification before building a feature.
+- `docs/mockups/`: design mockups for the page layouts.
 - `docs/ai-log.md`: read it when relevant; never edit it.

@@ -36,6 +36,8 @@ export default defineConfig({
       input: {
         root: resolve(root, "index.html"),
         login: resolve(root, "login.html"),
+        adminLogin: resolve(root, "admin-login.html"),
+        adminHome: resolve(root, "admin-home.html"),
       },
     },
   },

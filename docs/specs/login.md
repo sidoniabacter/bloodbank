@@ -4,9 +4,9 @@ Status: draft · Owner: project owner
 
 ## Goal
 
-Users can use a login form to enter the Blood Bank prototype. A public demo
-account is checked in client-side JavaScript; this is not real account
-authentication.
+Users can use a login form to enter the Blood Bank prototype. Public demo
+accounts, one per role (Donator, Pacient, Apartinator), are checked in
+client-side JavaScript; this is not real account authentication.
 
 ## Out of scope
 
@@ -21,6 +21,14 @@ authentication.
 - [ ] When I open the login page, I see labeled fields for my email address and
       password, and the Login button is disabled until both fields contain
       text.
+- [ ] When I open the login page, I see a role dropdown with exactly three
+      options: Donator, Pacient, and Apartinator. Donator is selected by
+      default; there is no Admin option.
+- [ ] Given I pick a role, when I visit the login page again, then the dropdown
+      shows the role I last picked.
+- [ ] Given I picked a role and then sign in, when the home page
+      (`index.html`) opens, then it shows "Signed in as:" with the role I
+      picked; if I never picked a role, it shows the default (Donator).
 - [ ] Given I submit without an email address, when the form is submitted, then
       an inline email error is shown.
 - [ ] Given I submit without a password, when the form is submitted, then an
@@ -30,7 +38,9 @@ authentication.
 - [ ] Given I enter a valid-format email or password that does not match the
       public demo account, when I submit the form, then an incorrect-credentials
       message is shown and I remain on the login page.
-- [ ] Given I enter the public demo account credentials, when I submit the
+- [ ] Given I enter any of the public demo account e-mails
+      (donor@bloodbank.test, pacient@bloodbank.test, or
+      apartinator@bloodbank.test) with the demo password, when I submit the
       form, then I am navigated to `index.html`.
 - [ ] When I open `index.html` directly, I see the prototype welcome page and
       can return to the login page.
