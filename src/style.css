@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
+  /* Colors */
   --color-brand: #a9283c;
+  --color-brand-dark: #842033;
+  --color-ink: #27211f;
+  --color-ink-muted: #716a67;
+  --color-paper: #f8f5f2;
+  --color-line: #e8e0dc;
+  --color-disabled: #cbb8b8;
+  --color-placeholder: #a39a96;
+
+  /* Colors used on the burgundy welcome panel */
+  --color-blush: #ffd8d7;
+  --color-blush-soft: #f9e6e3;
+  --color-blush-note: #f3d6d4;
+
+  /* Colors used by the demo account note */
+  --color-cream: #fff9f7;
+  --color-cream-line: #f0dcda;
+  --color-demo-text: #514441;
+  --color-demo-strong: #332523;
+
+  /* Fonts */
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-code: Consolas, "Courier New", monospace;
 }

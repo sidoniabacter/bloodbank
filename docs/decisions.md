@@ -8,119 +8,174 @@ one that replaces them.
 
 ```
 ## YYYY-MM-DD: short title
-Decision: what was decided, in one sentence.
-Why: the reason, and what it costs.
-Rejected: the alternatives considered and why they lost.
+- Decision: what was decided, in one sentence.
+- Why: the reason, and what it costs.
+- Rejected: the alternatives considered and why they lost.
 ```
 
 ## Entries
 
 ## 2026-10-17: Demo credential visibility
 
-Decision: Provide controls to reveal and hide the demo credentials and password.
-Why: This keeps the demo details out of view until requested; it does not make the public demo credentials secure.
-Rejected: No alternatives were recorded.
+- Decision: Provide controls to reveal and hide the demo credentials and password.
+- Why: This keeps the demo details out of view until requested; it does not make the public demo credentials secure.
+- Rejected: No alternatives were recorded.
 
 ## 2026-10-22: Browser tests
 
-Decision: Use the existing Playwright dependency to test the login and home-page behavior.
-Why: It automates the documented checks without adding a dependency or requiring a server.
-Rejected: A manual-only checklist; automated tests catch regressions more consistently.
+- Decision: Use the existing Playwright dependency to test the login and home-page behavior.
+- Why: It automates the documented checks without adding a dependency or requiring a server.
+- Rejected: A manual-only checklist; automated tests catch regressions more consistently.
 
 ## 2026-10-26: Decision Draft skill
 
-Decision: Create the decision-draft skill at `.agents/skills/decision-draft/SKILL.md` with proper YAML frontmatter and procedure matching the project's decisions.md format.
+- Decision: Create the decision-draft skill at `.agents/skills/decision-draft/SKILL.md` with proper YAML frontmatter and procedure matching the project's decisions.md format.
 
-Why: Enables drafting decision entries in chat following the project's format, while never editing `docs/decisions.md` directly. Requested by human, verified file exists and follows pattern.
+- Why: Enables drafting decision entries in chat following the project's format, while never editing `docs/decisions.md` directly. Requested by human, verified file exists and follows pattern.
 
-Rejected: No alternatives were recorded.
+- Rejected: No alternatives were recorded.
 
 ## 2025-01-17: Skills specification compliance
 
-Decision: Update all 7 workspace skills to fully comply with the 5 project specifications (guard-first, agent-unknown focus, backward-path checklists, under 500 lines, guards as tools).
+- Decision: Update all 7 workspace skills to fully comply with the 5 project specifications (guard-first, agent-unknown focus, backward-path checklists, under 500 lines, guards as tools).
 
-Why: Ensures consistent, verifiable agent behavior across all tasks; the previous skills lacked guards at start, checklists with backward paths, and had some missing the guard-as-tool pattern, creating ambiguity and potential for misinterpretation. The cost was the time to rewrite all 7 skills.
+- Why: Ensures consistent, verifiable agent behavior across all tasks; the previous skills lacked guards at start, checklists with backward paths, and had some missing the guard-as-tool pattern, creating ambiguity and potential for misinterpretation. The cost was the time to rewrite all 7 skills.
 
-Rejected:
+- Rejected:
 
-- Leave skills as-is: would perpetuate non-compliance and inconsistent agent behavior.
-- Update only some skills: would create a mixed environment where some tasks follow specs and others don't, leading to confusion.
+  - Leave skills as-is: would perpetuate non-compliance and inconsistent agent behavior.
+  - Update only some skills: would create a mixed environment where some tasks follow specs and others don't, leading to confusion.
 
 ## 2026-10-31: Docker for local development
 
-Decision: Use Docker with Yarn 4.18.1 for local Blood Bank development.
+- Decision: Use Docker with Yarn 4.18.1 for local Blood Bank development.
 
-Why: Docker container isolates the environment, avoiding Windows EPERM errors when Corepack tries to write to `C:\Program Files\nodejs`. This allows Yarn 4.18.1 and Vite to work correctly without admin rights. Cost: slightly more complex setup, but provides consistent cross-platform behavior.
+- Why: Docker container isolates the environment, avoiding Windows EPERM errors when Corepack tries to write to `C:\Program Files\nodejs`. This allows Yarn 4.18.1 and Vite to work correctly without admin rights. Cost: slightly more complex setup, but provides consistent cross-platform behavior.
 
-Rejected:
+- Rejected:
 
-- Local Yarn install: blocked by EPERM errors on Windows Program Files directory.
-- Corepack enable on Windows: requires admin rights and fails with permission errors.
-- Global Yarn 1.x: conflicts with package.json's `packageManager` field requiring Yarn 4.18.1.
+  - Local Yarn install: blocked by EPERM errors on Windows Program Files directory.
+  - Corepack enable on Windows: requires admin rights and fails with permission errors.
+  - Global Yarn 1.x: conflicts with package.json's `packageManager` field requiring Yarn 4.18.1.
 
 ## 2026-10-31: Dual development environment support
 
-Decision: Support both direct file access and Docker container for Blood Bank development.
+- Decision: Support both direct file access and Docker container for Blood Bank development.
 
-Why: Provides flexibility — direct access for quick testing/preview, Docker for consistent environment and dependency isolation (avoiding Windows Corepack permission issues). Cost: maintaining two methods in documentation.
+- Why: Provides flexibility — direct access for quick testing/preview, Docker for consistent environment and dependency isolation (avoiding Windows Corepack permission issues). Cost: maintaining two methods in documentation.
 
-Rejected:
+- Rejected:
 
-- Docker-only approach: would break existing workflow for users without Docker or for simple file previews.
-- Direct-only approach: doesn't solve Windows Corepack permission errors and lacks dependency isolation.
+  - Docker-only approach: would break existing workflow for users without Docker or for simple file previews.
+  - Direct-only approach: doesn't solve Windows Corepack permission errors and lacks dependency isolation.
 
 ## 2026-11-06: Login as the server landing page
 
-Decision: Keep the login form in `login.html` and have the root `index.html` redirect to it.
+- Decision: Keep the login form in `login.html` and have the root `index.html` redirect to it.
 
-Why: Opening the server’s base URL should show login first. The cost is an extra redirect and maintaining two entry files.
+- Why: Opening the server’s base URL should show login first. The cost is an extra redirect and maintaining two entry files.
 
-Rejected: Moving the login form into `index.html`; keeping the welcome screen as the root page would not meet the requested landing behavior.
+- Rejected: Moving the login form into `index.html`; keeping the welcome screen as the root page would not meet the requested landing behavior.
 
 ## 2026-11-06: Vite with Tailwind and Bootstrap Icons
 
-Decision: Use Vite to serve and build the pages with Tailwind CSS and Bootstrap Icons, while keeping Playwright as the browser test runner.
+- Decision: Use Vite to serve and build the pages with Tailwind CSS and Bootstrap Icons, while keeping Playwright as the browser test runner.
 
-Why: Vite processes the course styling tools, and Playwright continues testing the existing login behavior. The cost is requiring the Vite workflow instead of opening the HTML files directly.
+- Why: Vite processes the course styling tools, and Playwright continues testing the existing login behavior. The cost is requiring the Vite workflow instead of opening the HTML files directly.
 
-Rejected: Loading the pages directly from disk, because that bypasses Vite’s CSS processing.
+- Rejected: Loading the pages directly from disk, because that bypasses Vite’s CSS processing.
 
 ## 2026-11-06: Isolate Docker dependencies
 
-Decision: Give the app container its own `/app/node_modules` volume.
+- Decision: Give the app container its own `/app/node_modules` volume.
 
-Why: Container dependencies need Linux-compatible packages rather than the host’s Windows packages. The cost is installing packages inside the container as well.
+- Why: Container dependencies need Linux-compatible packages rather than the host’s Windows packages. The cost is installing packages inside the container as well.
 
-Rejected: Sharing the host’s `node_modules`, which caused missing native bindings and install errors.
+- Rejected: Sharing the host’s `node_modules`, which caused missing native bindings and install errors.
 
 ## 2026-11-06: Heart icon color
 
-Decision: Use Tailwind’s `text-white` utility for the heart-pulse icon on the login and home pages.
+- Decision: Use Tailwind’s `text-white` utility for the heart-pulse icon on the login and home pages.
 
-Why: White contrasts with the burgundy background and matches the requested appearance; it ties the icon color to that background.
+- Why: White contrasts with the burgundy background and matches the requested appearance; it ties the icon color to that background.
 
-Rejected: Black, because it has less contrast against the burgundy panel.
+- Rejected: Black, because it has less contrast against the burgundy panel.
 
 ## 2026-11-06: Separate server root from post-login page
 
-Decision: Redirect Vite’s server root (/) to login.html, keep the welcome page at index.html for successful login, and remove home.html.
+- Decision: Redirect Vite’s server root (/) to login.html, keep the welcome page at index.html for successful login, and remove home.html.
 
-Why: The app should show login when opened from the server link while still having a destination after successful login. The cost is custom Vite middleware that must work in both development and preview.
+- Why: The app should show login when opened from the server link while still having a destination after successful login. The cost is custom Vite middleware that must work in both development and preview.
 
-Rejected: Making index.html redirect to login, because successful login also needs to open index.html; keeping a separate home.html was unnecessary.
+- Rejected: Making index.html redirect to login, because successful login also needs to open index.html; keeping a separate home.html was unnecessary.
 
 ## 2026-11-06: Blood Bank README guidance
 
-Decision: Keep the “Set up your project,” “What is inside,” and “Rules of thumb” sections in `README.md`, but tailor them to the current Blood Bank application.
+- Decision: Keep the “Set up your project,” “What is inside,” and “Rules of thumb” sections in `README.md`, but tailor them to the current Blood Bank application.
 
-Why: The README should remain a useful entry point while accurately describing the app’s Vite workflow, project structure, testing, Docker option, and demo-login behavior. The cost is maintaining some setup guidance in both the README and the more detailed development and testing docs.
+- Why: The README should remain a useful entry point while accurately describing the app’s Vite workflow, project structure, testing, Docker option, and demo-login behavior. The cost is maintaining some setup guidance in both the README and the more detailed development and testing docs.
 
-Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this Blood Bank project; removing the three sections, because the project owner wanted to retain them.
+- Rejected: Keeping the generic template setup instructions, because they describe creating a new repository rather than using this Blood Bank project; removing the three sections, because the project owner wanted to retain them.
 
 ## 2026-11-13: Desktop and phone login mockups
 
-Decision: Keep the desktop and phone login mockups in the same Excalidraw file, using the same visual style and only shapes and text.
+- Decision: Keep the desktop and phone login mockups in the same Excalidraw file, using the same visual style and only shapes and text.
 
-Why: This keeps both screen layouts together for comparison and avoids adding code; the larger canvas may require more zooming and navigation.
+- Why: This keeps both screen layouts together for comparison and avoids adding code; the larger canvas may require more zooming and navigation.
 
-Rejected: It has not been rejected
+- Rejected: It has not been rejected
+
+## 2026-11-21: Pages rendered through Vue components
+
+- Decision: Render index.html and login.html through Vue single-file
+  components (src/App.vue for the login page, src/Index.vue for the home
+  page), each with its own JS entry point (src/login.js, src/index.js),
+  leaving only <div id="app"></div> in the HTML pages.
+
+- Why: Follows the Vue-Vite pattern from the task-list reference project;
+  markup, script, and page-specific styles live in one place per page, and
+  adding a future page means an HTML shell + entry + component, with no
+  markup duplication. The cost is that pages appear empty until Vue loads,
+  and browser rendering depends on Vite's pipeline.
+
+- Rejected: A single src/App.vue that picks the page by location.pathname —
+  it was implemented first but does not scale, and component names stop
+  matching which page they serve; keeping static HTML and only appending
+  Vue behaviour would make the Vue integration pointless; porting
+  js/login.js into Vue — see the separate decision below.
+
+## 2026-11-21: js/login.js stays outside Vue
+
+- Decision: Keep js/login.js untouched and have it attach to the markup
+  rendered by the Vue component, instead of porting the login validation
+  into Vue reactivity.
+
+- Why: The existing behaviour is known-good, and the 10 Playwright tests in
+  tests/login.spec.js check the ids of the elements this script binds to;
+  porting it would risk regressions for no prototype benefit. The cost is
+  that the DOM queries in js/login.js would silently bind nothing if a
+  module ever loads before Vue mounts.
+
+- Rejected: Rewriting the validation in <script setup> with refs (more
+  idiomatic Vue, but a behavioural rewrite with regression risk); deleting
+  js/login.js, which would break the validation and the tests.
+
+## 2026-11-21: Design tokens centralized in the Tailwind theme
+
+- Decision: Move the page colors and fonts into an @theme static block in
+  src/style.css and replace the hardcoded hex values in css/login.css with
+  var() references to those theme variables.
+
+- Why: The brand accent was duplicated (it lived twice: as --accent in
+  css/login.css and as --color-brand in src/style.css); a single source of
+  truth for colors and fonts means one change propagates the visual
+  identity across all pages, and Tailwind utilities such as text-brand or
+  font-display become available. The cost is that css/login.css now depends
+  on src/style.css, and a brief unstyled flash is possible in development
+  before Tailwind finishes loading (the production build links the CSS
+  before first paint).
+
+- Rejected: Renaming style.css to main.css or theme.css, because style.css
+  is the standard name in Vite/Vue starter templates; leaving the hardcoded
+  hex values in css/login.css, which works but keeps the accent
+  duplication and makes future brand changes error-prone.
