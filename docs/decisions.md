@@ -180,11 +180,23 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 
 ## 2026-11-23: Shared Vue components and full page layout
 
-Decision: Extract the repeated pieces of the 4 pages into shared components — src/components/PageLayout.vue (the entire two-panel page shell, with slots for the card content), which includes WelcomePanel.vue and BrandHeader.vue, plus AuthForm.vue and DemoAccount.vue for the shared account form and demo box — and reduce each page to its unique Shopify text and its component composition; at the same time, move the last 3 hardcoded colors from css/login.css into tokens (--color-brand-deep, --color-brand-light, --color-surface) in src/style.css and unify the role logic in src/lib/app-config.js.
+- Decision: Extract the repeated pieces of the 4 pages into shared components — src/components/PageLayout.vue (the entire two-panel page shell, with slots for the card content), which includes WelcomePanel.vue and BrandHeader.vue, plus AuthForm.vue and DemoAccount.vue for the shared account form and demo box — and reduce each page to its unique Shopify text and its component composition; at the same time, move the last 3 hardcoded colors from css/login.css into tokens (--color-brand-deep, --color-brand-light, --color-surface) in src/style.css and unify the role logic in src/lib/app-config.js.
 
-Why: Every visual or user logic edit becomes a single edit ("change a color and it changes everywhere"); before, the burgundy panel, the logo, the form, and the demo box were copy-pasted in 4 files, and the gradient still had hardcoded hex values. The costs: the pages appear empty until Vue loads (existing limitation), the shared form components must keep the exact element IDs (#email, #password-toggle, #demo-details...) which the scripts in js/ bind to, and the demo toggle labels in the components must remain synchronized with the textContent in js/login.js/ js/admin.js (noted in comments in the components).
+- Why: Every visual or user logic edit becomes a single edit ("change a color and it changes everywhere"); before, the burgundy panel, the logo, the form, and the demo box were copy-pasted in 4 files, and the gradient still had hardcoded hex values. The costs: the pages appear empty until Vue loads (existing limitation), the shared form components must keep the exact element IDs (#email, #password-toggle, #demo-details...) which the scripts in js/ bind to, and the demo toggle labels in the components must remain synchronized with the textContent in js/login.js/ js/admin.js (noted in comments in the components).
 
-Rejected:
+- Rejected: Medium extraction (just separate blocks without a full layout component): leaves the page shell duplicated in 4 files, so a change to the structure would still have had 4 edit points. Merging js/login.js with js/admin.js into a shared module: the admin script was kept separately documented ("the known-good script is never touched"); I asked the user, who chose to keep them separate. See the decision from 2026-11-21 regarding keeping the behavior outside Vue. Vue handler in AuthForm/DemoAccount for the domain behavior: it would have duplicated the behavior of the scripts from js/ and risked double toggling.
 
-Medium extraction (just separate blocks without a full layout component): leaves the page shell duplicated in 4 files, so a change to the structure would still have had 4 edit points. Merging js/login.js with js/admin.js
-into a shared module: the admin script was kept separately documented ("the known-good script is never touched"); I asked the user, who chose to keep them separate. See the decision from 2026-11-21 regarding keeping the behavior outside Vue. Vue handler in AuthForm/DemoAccount for the domain behavior: it would have duplicated the behavior of the scripts from js/ and risked double toggling.
+## 2026-11-23: Keep tooling scripts at the project root
+
+- Decision: Keep `mockup-update.mjs`, `mockup-fixup.mjs`, `preview.mjs`, and `playwright.config.js` in the project root, and add short comments explaining their purpose.
+- Why: These tools are direct project-entry scripts or standard Playwright configuration, so the root location keeps commands simple and paths easy to understand; comments clarify their role without changing the app behavior. The cost is a busier project root and a few more comments to maintain.
+- Rejected: Moving mockup and preview scripts into a `scripts/` folder, because this would add unnecessary path and execution changes with no current benefit.
+
+## 2026-11-23: Separate stylesheet per page
+
+- Decision: Give each of the four pages its own standalone stylesheet in css/ — index.css, login.css, admin-login.css, admin-home.css — each linked only by its own HTML page, with every file carrying a header comment naming its page and warning that the copies must be kept in sync.
+
+- Why: Each page's CSS can now be edited independently, which is what the user asked for, first for index.html/login.html and then for the admin pages. The cost: because all pages render the same shared Vue components, the four files are complete copies of each other, so a shared visual change (card width, panel gradient, buttons, breakpoints) must now be edited in 4 places or the pages drift apart; only colors and fonts remain centralized in the src/style.css tokens.
+
+- Rejected: A shared css/base.css plus small per-page files — one edit point for the ~90% of shared styles, but the user explicitly chose simple independent files over this after the agent proposed it; keeping the single
+  css/login.css for all pages — this is the duplication of edit targets the split was requested to remove.
