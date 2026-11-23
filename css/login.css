@@ -1,3 +1,7 @@
+/* Styles for login.html — the login and admin-login pages.
+   This file is independent: edit it without touching css/index.css.
+   Colors and fonts come from the tokens defined in src/style.css. */
+
 :root {
   color-scheme: light;
   font-family: var(--font-body);
