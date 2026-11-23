@@ -9,6 +9,8 @@ defineProps({
 
 <template>
   <form :id="formId" novalidate>
+    <!-- Named slot for page-specific fields placed before the e-mail field
+         (currently the role select on the login page). -->
     <slot name="before-fields"></slot>
 
     <div class="field">

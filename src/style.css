@@ -1,7 +1,11 @@
 /* Defines the shared Tailwind theme tokens, including app colors and fonts. */
 
+/* Tailwind itself; the pages' own styles in css/*.css are plain CSS files
+   that reference the tokens defined below through var(). */
 @import "tailwindcss";
 
+/* The single source of truth for the app's visual identity. Every css/*.css
+   file consumes these tokens; changing a token here restyles all pages. */
 @theme static {
   /* Colors */
   --color-brand: #a9283c;
