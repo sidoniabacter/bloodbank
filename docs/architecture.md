@@ -8,8 +8,18 @@ parts talk to each other. Describe the shape, not every file.
 TODO: one line per part: what it is responsible for.
 
 - **Pages**: Root HTML files (index.html, login.html) – Vite pages
-- **Styles**: css/ contains page styles; src/ imports Tailwind and icon styles
-- **Scripts**: js/ contains login behavior; src/main.js is the Vite entry point
+- **Styles**: css/ contains page styles; src/style.css defines the design
+  tokens (@theme block) that css/ references; src/ imports Tailwind and icons
+- **Pages (Vue)**: src/*.js entry points mount one Vue component per page;
+  src/App.vue, Index.vue, Admin.vue, AdminHome.vue hold only page-specific copy
+- **Shared components**: src/components/ – PageLayout (the two-panel page
+  shell) wraps WelcomePanel and BrandHeader; AuthForm and DemoAccount render
+  the shared form and demo-note markup (they keep the element IDs that the
+  js/ scripts query; the js/ scripts own the behavior)
+- **Shared logic**: src/lib/app-config.js – role labels and the
+  localStorage helpers every page uses
+- **Scripts**: js/ contains page behavior (login validation, admin login);
+  js/login.js and js/admin.js are intentionally separate copies
 - **Tests**: tests/ directory – Playwright browser tests
 - **Build tooling**: Vite serves and builds the root HTML pages
 - **Documentation**: docs/ directory – Project knowledge and specifications

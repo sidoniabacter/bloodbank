@@ -7,35 +7,25 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- Home page shows the picked role (src/Index.vue reads localStorage, always
-  visible, defaults to Donator) and the admin signs in to a separate staff
-  home page (admin-home.html + src/AdminHome.vue + src/admin-home.js, shows
-  "Signed in as: Administrator"); js/admin.js redirects there.
-- Demo accounts per role: js/login.js accepts donor@bloodbank.test (Donator),
-  pacient@bloodbank.test (Pacient), apartinator@bloodbank.test (Apartinator),
-  all with GiveLife2026; src/App.vue demo box lists the three accounts.
-- Admin login (approved plan): admin-login.html + src/Admin.vue + src/admin.js + js/admin.js
-  (duplicate of the donor script with the admin demo account, admin@bloodbank.test /
-  StaffArea2026). "Sign in as admin" link on the donor login (src/App.vue); admin
-  lands on admin-home.html. Spec: docs/specs/admin-login.md; tests: tests/admin.spec.js.
-  js/login.js and the donor role dropdown untouched.
-- Login role dropdown: src/App.vue has a native select (Donator / Pacient /
-  Apartinator, no Admin, Donator default) above the email field; the choice
-  is saved to localStorage("bloodbank_role") in the Vue layer. js/login.js
-  is unchanged; css/login.css styles the select like the inputs.
-- Vue integration (inverted mapping per user request): login.html renders
-  src/App.vue (login page) via src/login.js; index.html renders src/Index.vue
-  (home page) via src/index.js. Login validation stays in js/login.js.
-- Design tokens centralized: colors and fonts live in the @theme static block
-  of src/style.css (text-brand, bg-brand, font-display, ...); css/login.css
-  references them via var(--color-*, --font-*). No hardcoded hex values left
-  there except the welcome-panel gradient endpoints (#6e1428, #c44c55).
-- Acknowledged: tests/check also verify Mockups structure (docs/mockups).
-- Cosmetic round done (screenshot-verified): "Together, we can help save
-  lives." restyled as the display font, italic 1.05rem (css/login.css
-  .panel-note); demo box and toggle centered; #login-form and
-  #admin-login-form share the grid rule (Login button centered in both);
-  #role select styled like the inputs; .secondary-link for the corner links.
+- Shared component refactor (approved plan, scripts untouched): all four pages
+  compose src/components/PageLayout.vue (full two-panel shell, slots for card
+  content), which wraps WelcomePanel.vue and BrandHeader.vue. AuthForm.vue
+  (email/password/toggle/errors/button) and DemoAccount.vue (demo note) are
+  shared; they keep the exact element IDs so js/login.js and js/admin.js (kept
+  separate on purpose, per decision) still own the behavior. Role constants and
+  localStorage helpers moved to src/lib/app-config.js (ROLE_LABELS, SAVE/GET).
+  Pages now only carry unique copy: src/App.vue, src/Index.vue, src/Admin.vue,
+  src/AdminHome.vue (23-62 lines each, no scoped styles left).
+- Design tokens now complete in src/style.css: added --color-brand-deep
+  (#6e1428), --color-brand-light (#c44c55), --color-surface (#ffffff);
+  css/login.css has zero hardcoded hex values (the welcome-panel gradient uses
+  the tokens). .role-note styles moved from Index.vue/AdminHome.vue scoped
+  styles into css/login.css. Demo toggle labels in the components must stay in
+  sync with js/*.js textContent swaps (noted in component comments).
+- Verified: npx playwright test 22/22 pass; npx vite build clean.
+- The theme-color meta in the HTML heads stays hardcoded (#f8f5f2): HTML
+  cannot read CSS variables. Acknowledged: tests/check also verify Mockups
+  structure (docs/mockups).
 - Documentation updates (README, dev-environment.md).
 
 ## Open questions

@@ -4,12 +4,15 @@
   /* Colors */
   --color-brand: #a9283c;
   --color-brand-dark: #842033;
+  --color-brand-deep: #6e1428;
+  --color-brand-light: #c44c55;
   --color-ink: #27211f;
   --color-ink-muted: #716a67;
   --color-paper: #f8f5f2;
   --color-line: #e8e0dc;
   --color-disabled: #cbb8b8;
   --color-placeholder: #a39a96;
+  --color-surface: #ffffff;
 
   /* Colors used on the burgundy welcome panel */
   --color-blush: #ffd8d7;
