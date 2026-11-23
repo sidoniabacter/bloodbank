@@ -4,8 +4,34 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/blood_bank.excalidraw";
 const doc = JSON.parse(readFileSync(PATH, "utf8"));
+const largeScreenLabels = doc.elements.filter(
+  (element) =>
+    element.type === "text" &&
+    !element.isDeleted &&
+    element.text.startsWith("LARGE"),
+);
+const smallScreenLabels = doc.elements.filter(
+  (element) =>
+    element.type === "text" &&
+    !element.isDeleted &&
+    element.text.startsWith("SMALL"),
+);
+
+if (largeScreenLabels.length || smallScreenLabels.length) {
+  if (largeScreenLabels.length !== 13 || smallScreenLabels.length !== 13) {
+    throw new Error(
+      `Incomplete merged mockup: found ${largeScreenLabels.length} large and ` +
+        `${smallScreenLabels.length} small app screen labels.`,
+    );
+  }
+
+  console.log("Merged app screens detected; legacy fixup skipped.");
+  process.exit(0);
+}
+
 const byId = Object.fromEntries(doc.elements.map((e) => [e.id, e]));
 const now = Date.now();
+const changedElements = new Set();
 
 // Update an element by ID or text; throw if the requested element is missing.
 function set(id, patch) {
@@ -17,15 +43,16 @@ function set(id, patch) {
   if (!el) throw new Error("missing " + id);
   for (const [k, v] of Object.entries(patch)) {
     if (k === "t") {
-      el.text = v;
-      el.originalText = v;
-    } else {
+      if (el.text !== v || el.originalText !== v) {
+        el.text = v;
+        el.originalText = v;
+        changedElements.add(el);
+      }
+    } else if (el[k] !== v) {
       el[k] = v;
+      changedElements.add(el);
     }
   }
-  el.version += 1;
-  el.updated = now;
-  el.versionNonce = Math.floor(Math.random() * 2 ** 31);
 }
 
 // Compare coordinates with a small tolerance for decimal values.
@@ -56,28 +83,26 @@ set("Show password", { y: 530 });
 set("Login", { y: 611 });
 for (const el of doc.elements) {
   if (el.type !== "rectangle" || el.isDeleted) continue;
-  if (near(el.x, 796) && near(el.y, 456)) el.y = 412; // email box
-  if (near(el.x, 796) && near(el.y, 546)) el.y = 518; // pass box
+  if (near(el.x, 796) && near(el.y, 456)) set(el.id, { y: 412 });
+  if (near(el.x, 796) && near(el.y, 546)) set(el.id, { y: 518 });
   if (near(el.x, 796) && near(el.y, 612)) {
-    el.y = 598;
-    el.height = 52;
-  } // button
+    set(el.id, { y: 598, height: 52 });
+  }
   if (el.id === "f73936ed6c594045ab73") {
-    el.y = 598;
-    el.height = 52;
+    set(el.id, { y: 598, height: 52 });
   }
 }
 const deskToggle = doc.elements.find(
   (e) => e.text === "Show demo account" && e.y < 1000 && !e.isDeleted,
 );
-deskToggle.y = 720;
+set(deskToggle.id, { y: 720 });
 const deskFoot = doc.elements.find(
   (e) =>
     (e.originalText || "").includes("Making every donation") &&
     e.y < 1000 &&
     !e.isDeleted,
 );
-deskFoot.y = 852;
+set(deskFoot.id, { y: 852 });
 
 // Limit text matching to the phone area so desktop copies stay untouched.
 function setPh(id, patch) {
@@ -108,18 +133,17 @@ setPh("Show password", { x: 317, y: 1736 });
 setPh("Login", { y: 1784 });
 for (const el of doc.elements) {
   if (el.type !== "rectangle" || el.isDeleted) continue;
-  if (near(el.x, 93) && near(el.y, 1568)) el.y = 1572; // role box
-  if (near(el.x, 93) && near(el.y, 1634)) el.y = 1650; // email box
-  if (near(el.x, 93) && near(el.y, 1700)) el.y = 1726; // pass box
+  if (near(el.x, 93) && near(el.y, 1568)) set(el.id, { y: 1572 });
+  if (near(el.x, 93) && near(el.y, 1634)) set(el.id, { y: 1650 });
+  if (near(el.x, 93) && near(el.y, 1700)) set(el.id, { y: 1726 });
   if (near(el.x, 93) && near(el.y, 1748)) {
-    el.y = 1774;
-    el.height = 40;
-  } // button
+    set(el.id, { y: 1774, height: 40 });
+  }
 }
 const phToggle = doc.elements.find(
   (e) => e.text === "Show demo account" && e.y > 1000 && !e.isDeleted,
 );
-phToggle.y = 1856;
+set(phToggle.id, { y: 1856 });
 
 // ---- Admin desktop: footer below the donor-login link ----
 set("mock-052", { y: 818 }); // Not staff? Donor login
@@ -134,5 +158,16 @@ set("mock-079", { y: 670 });
 set("mock-080", { y: 712 });
 set("mock-081", { y: 788 });
 
+if (changedElements.size === 0) {
+  console.log("Fixup already applied; no changes written.");
+  process.exit(0);
+}
+
+for (const el of changedElements) {
+  el.version += 1;
+  el.updated = now;
+  el.versionNonce = Math.floor(Math.random() * 2 ** 31);
+}
+
 writeFileSync(PATH, JSON.stringify(doc, null, 2) + "\n");
-console.log("fixup applied");
+console.log(`Fixup applied to ${changedElements.size} elements.`);

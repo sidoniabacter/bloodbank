@@ -200,3 +200,9 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 
 - Rejected: A shared css/base.css plus small per-page files — one edit point for the ~90% of shared styles, but the user explicitly chose simple independent files over this after the agent proposed it; keeping the single
   css/login.css for all pages — this is the duplication of edit targets the split was requested to remove.
+
+## 2026-11-23: Safe reruns for merged mockups
+
+- Decision: Skip legacy fixup edits on the merged Excalidraw drawing and preserve existing previews while generating previews for the added screens.
+- Why: The legacy fixup uses fixed phone coordinates that do not fit the merged layout, and overwriting the four existing previews would replace outputs the user wanted to keep. The cost is that those legacy previews will not refresh automatically.
+- Rejected: Running the legacy fixup on the merged drawing, because it displaced phone elements; regenerating all previews, because it overwrote the existing outputs.

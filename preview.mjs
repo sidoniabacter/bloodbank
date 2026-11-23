@@ -1,5 +1,10 @@
 // Renders the Excalidraw mockup regions to SVG and PNG previews.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { chromium } from "playwright";
 
 // Load the mockup data and prepare the folder for generated previews.
@@ -15,6 +20,63 @@ const regions = {
   "admin-desktop": [-2775, -57, 1480, 980],
   "admin-phone": [-2285, 1035, 420, 880],
 };
+
+const screenLabels = doc.elements.filter(
+  (element) =>
+    element.type === "text" &&
+    (element.text.startsWith("LARGE ·") ||
+      element.text.startsWith("SMALL ·")),
+);
+const largeLabels = screenLabels.filter((element) =>
+  element.text.startsWith("LARGE ·"),
+);
+const smallLabels = screenLabels.filter((element) =>
+  element.text.startsWith("SMALL ·"),
+);
+
+if (largeLabels.length !== 13 || smallLabels.length !== 13) {
+  throw new Error(
+    `Expected 13 large and 13 small app screens; found ${largeLabels.length} and ${smallLabels.length}.`,
+  );
+}
+
+for (const label of screenLabels) {
+  const isLarge = label.text.startsWith("LARGE ·");
+  const width = isLarge ? 1440 : 390;
+  const height = isLarge ? 900 : 844;
+  const labelRight = label.x + label.width;
+  const matchingFrames = doc.elements.filter(
+    (element) =>
+      element.type === "rectangle" &&
+      element.width === width &&
+      element.height === height &&
+      element.y >= label.y &&
+      element.y - label.y <= 80 &&
+      element.x <= labelRight &&
+      element.x + element.width >= label.x,
+  );
+  if (matchingFrames.length !== 1) {
+    throw new Error(
+      `Expected one screen frame for "${label.text}", found ` +
+        `${matchingFrames.length}.`,
+    );
+  }
+  const [frame] = matchingFrames;
+
+  const screenName = label.text
+    .replace(/^(LARGE|SMALL) · /, "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const device = isLarge ? "desktop" : "phone";
+  const name = `app-${screenName}-${device}`;
+  if (regions[name]) {
+    throw new Error(`Duplicate preview name "${name}".`);
+  }
+  regions[name] = [frame.x, frame.y, frame.width, frame.height];
+}
 
 // Escape text before inserting it into SVG markup.
 function esc(s) {
@@ -44,8 +106,18 @@ function svgFor([x0, y0, w, h]) {
         `<ellipse cx="${x + e.width / 2}" cy="${y + e.height / 2}" rx="${e.width / 2}" ry="${e.height / 2}" fill="${e.backgroundColor}" stroke="${e.strokeColor}" stroke-width="${e.strokeWidth}"/>`,
       );
     } else if (e.type === "text") {
-      const anchor = e.textAlign === "center" ? "middle" : "start";
-      const tx = e.textAlign === "center" ? x + e.width / 2 : x;
+      const anchor =
+        e.textAlign === "center"
+          ? "middle"
+          : e.textAlign === "right"
+            ? "end"
+            : "start";
+      const tx =
+        e.textAlign === "center"
+          ? x + e.width / 2
+          : e.textAlign === "right"
+            ? x + e.width
+            : x;
       const fam =
         e.fontFamily === 1
           ? "Georgia, 'Times New Roman', serif"
@@ -68,14 +140,30 @@ function svgFor([x0, y0, w, h]) {
 // Render each region in Chromium and save both SVG and PNG previews.
 const browser = await chromium.launch();
 const page = await browser.newPage();
+const legacyPreviews = new Set([
+  "donor-desktop",
+  "donor-phone",
+  "admin-desktop",
+  "admin-phone",
+]);
 for (const [name, region] of Object.entries(regions)) {
   const svg = svgFor(region);
-  writeFileSync(`preview/${name}.svg`, svg);
-  await page.setViewportSize({ width: region[2], height: region[3] });
-  await page.goto(
-    "file:///" + process.cwd().replace(/\\/g, "/") + `/preview/${name}.svg`,
+  const svgPath = `preview/${name}.svg`;
+  const pngPath = `preview/${name}.png`;
+  const preserveExisting = legacyPreviews.has(name);
+  const writeSvg = !preserveExisting || !existsSync(svgPath);
+  const writePng = !preserveExisting || !existsSync(pngPath);
+  if (writeSvg) writeFileSync(svgPath, svg);
+  if (writePng) {
+    await page.setViewportSize({ width: region[2], height: region[3] });
+    await page.goto(
+      "file:///" + process.cwd().replace(/\\/g, "/") + `/preview/${name}.svg`,
+    );
+    await page.screenshot({ path: pngPath });
+  }
+  console.log(
+    preserveExisting && !writeSvg && !writePng ? "kept" : "rendered",
+    name,
   );
-  await page.screenshot({ path: `preview/${name}.png` });
-  console.log("rendered", name);
 }
 await browser.close();

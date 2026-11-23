@@ -4,6 +4,28 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const PATH = "docs/mockups/blood_bank.excalidraw";
 const doc = JSON.parse(readFileSync(PATH, "utf8"));
+const updateIds = Array.from({ length: 81 }, (_, index) =>
+  "mock-" + String(index + 1).padStart(3, "0"),
+);
+const existingUpdateIds = new Set(
+  doc.elements
+    .map((element) => element.id)
+    .filter((id) => updateIds.includes(id)),
+);
+
+if (existingUpdateIds.size > 0) {
+  const missingIds = updateIds.filter((id) => !existingUpdateIds.has(id));
+  if (missingIds.length > 0) {
+    throw new Error(
+      "The mockup update appears partially applied. Refusing to rewrite " +
+        `${PATH}; missing IDs: ${missingIds.join(", ")}.`,
+    );
+  }
+
+  console.log("Mockup update already applied; no changes written.");
+  process.exit(0);
+}
+
 const byId = Object.fromEntries(doc.elements.map((e) => [e.id, e]));
 const now = Date.now();
 let idx = 34;
