@@ -1,6 +1,12 @@
 /* Styles for admin-home.html — the staff admin home page.
-   This file is independent: edit it without touching css/index.css.
-   Colors and fonts come from the tokens defined in src/style.css. */
+   This file labels all the markup rendered by src/AdminHome.vue and the
+   shared components it composes; renaming a class here breaks the admin
+   home page just as renaming it in those components does.
+   This file is independent: the other three pages carry their own copies
+   (css/index.css, css/login.css, css/admin-login.css), so a change made
+   here does not reach them — keep shared visual changes in sync.
+   Colors and fonts come from the tokens in src/style.css (@theme); do not
+   add hardcoded hex values here — add a token there instead. */
 
 :root {
   color-scheme: light;

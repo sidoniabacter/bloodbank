@@ -1,6 +1,12 @@
 /* Styles for login.html — the login page.
-   This file is independent: edit it without touching css/index.css.
-   Colors and fonts come from the tokens defined in src/style.css. */
+   This file labels all the markup rendered by src/App.vue and the shared
+   components it composes; renaming a class here breaks the login page just
+   as renaming it in those components does.
+   This file is independent: the other three pages carry their own copies
+   (css/index.css, css/admin-login.css, css/admin-home.css), so a change
+   made here does not reach them — keep shared visual changes in sync.
+   Colors and fonts come from the tokens in src/style.css (@theme); do not
+   add hardcoded hex values here — add a token there instead. */
 
 :root {
   color-scheme: light;
