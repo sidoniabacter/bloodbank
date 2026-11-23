@@ -180,28 +180,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 
 ## 2026-11-23: Shared Vue components and full page layout
 
-Decision: Extract the repeated pieces of the 4 pages into shared components —
-src/components/PageLayout.vue
-(the entire two-panel page shell, with slots for the card content), which includes WelcomePanel.vue and BrandHeader.vue, plus AuthForm.vue and DemoAccount.vue for the shared account form and demo box — and reduce each page to its unique Shopify text and its component composition; at the same time, move the last 3 hardcoded colors from
-css/login.css
-into tokens (--color-brand-deep, --color-brand-light, --color-surface) in
-src/style.css
-and unify the role logic in
-src/lib/app-config.js
-.
+Decision: Extract the repeated pieces of the 4 pages into shared components — src/components/PageLayout.vue (the entire two-panel page shell, with slots for the card content), which includes WelcomePanel.vue and BrandHeader.vue, plus AuthForm.vue and DemoAccount.vue for the shared account form and demo box — and reduce each page to its unique Shopify text and its component composition; at the same time, move the last 3 hardcoded colors from css/login.css into tokens (--color-brand-deep, --color-brand-light, --color-surface) in src/style.css and unify the role logic in src/lib/app-config.js.
 
-Why: Every visual or user logic edit becomes a single edit ("change a color and it changes everywhere"); before, the burgundy panel, the logo, the form, and the demo box were copy-pasted in 4 files, and the gradient still had hardcoded hex values. The costs: the pages appear empty until Vue loads (existing limitation), the shared form components must keep the exact element IDs (#email, #password-toggle, #demo-details...) which the scripts in js/ bind to, and the demo toggle labels in the components must remain synchronized with the textContent in
-js/login.js
-/
-js/admin.js
-(noted in comments in the components).
+Why: Every visual or user logic edit becomes a single edit ("change a color and it changes everywhere"); before, the burgundy panel, the logo, the form, and the demo box were copy-pasted in 4 files, and the gradient still had hardcoded hex values. The costs: the pages appear empty until Vue loads (existing limitation), the shared form components must keep the exact element IDs (#email, #password-toggle, #demo-details...) which the scripts in js/ bind to, and the demo toggle labels in the components must remain synchronized with the textContent in js/login.js/ js/admin.js (noted in comments in the components).
 
 Rejected:
 
-Medium extraction (just separate blocks without a full layout component): leaves the page shell duplicated in 4 files, so a change to the structure would still have had 4 edit points.
-Merging
-js/login.js
-with
-js/admin.js
-into a shared module: the admin script was kept separately documented ("the known-good script is never touched"); I asked the user, who chose to keep them separate. See the decision from 2026-11-21 regarding keeping the behavior outside Vue.
-Vue handler in AuthForm/DemoAccount for the domain behavior: it would have duplicated the behavior of the scripts from js/ and risked double toggling.
+Medium extraction (just separate blocks without a full layout component): leaves the page shell duplicated in 4 files, so a change to the structure would still have had 4 edit points. Merging js/login.js with js/admin.js
+into a shared module: the admin script was kept separately documented ("the known-good script is never touched"); I asked the user, who chose to keep them separate. See the decision from 2026-11-21 regarding keeping the behavior outside Vue. Vue handler in AuthForm/DemoAccount for the domain behavior: it would have duplicated the behavior of the scripts from js/ and risked double toggling.

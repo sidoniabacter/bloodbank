@@ -1,3 +1,5 @@
+<!-- Public login page; remembers the selected role with app-config helpers. -->
+
 <script setup>
 import { onMounted } from "vue";
 import PageLayout from "./components/PageLayout.vue";

@@ -1,3 +1,5 @@
+<!-- Renders the welcome panel with its brand header and page-specific text. -->
+
 <script setup>
 import BrandHeader from "./BrandHeader.vue";
 

@@ -1,3 +1,5 @@
+<!-- Admin login page built from the shared layout, form, and demo account. -->
+
 <script setup>
 import PageLayout from "./components/PageLayout.vue";
 import AuthForm from "./components/AuthForm.vue";

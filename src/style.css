@@ -1,3 +1,5 @@
+/* Defines the shared Tailwind theme tokens, including app colors and fonts. */
+
 @import "tailwindcss";
 
 @theme static {

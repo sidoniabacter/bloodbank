@@ -1,6 +1,7 @@
 <script setup>
 // The full two-panel page shell shared by every Blood Bank page.
 // Pages only pass their unique copy and put their card content in the slot.
+
 import WelcomePanel from "./WelcomePanel.vue";
 
 defineProps({

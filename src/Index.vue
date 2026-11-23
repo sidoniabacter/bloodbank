@@ -1,3 +1,5 @@
+<!-- Prototype home page for donors and patients; displays the saved role. -->
+
 <script setup>
 import { onMounted, ref } from "vue";
 import PageLayout from "./components/PageLayout.vue";

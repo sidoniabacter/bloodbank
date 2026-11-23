@@ -1,4 +1,5 @@
 <script setup>
+// Renders the Blood Bank brand link and heart-pulse icon.
 defineProps({
   href: { type: String, default: "login.html" },
 });

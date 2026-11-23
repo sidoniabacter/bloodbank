@@ -3,6 +3,7 @@
 // toggle behaviour (they set the "Hide ..." text by replacing the button
 // textContent), so keep toggleLabel in sync with those scripts and do not
 // add Vue handlers here.
+
 defineProps({
   toggleLabel: { type: String, required: true },
   noteTitle: { type: String, required: true },

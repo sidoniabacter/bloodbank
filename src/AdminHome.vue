@@ -1,3 +1,5 @@
+<!-- Prototype landing page shown after the administrator signs in. -->
+
 <script setup>
 import PageLayout from "./components/PageLayout.vue";
 </script>
