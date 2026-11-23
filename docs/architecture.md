@@ -7,9 +7,12 @@ parts talk to each other. Describe the shape, not every file.
 
 TODO: one line per part: what it is responsible for.
 
-- **Pages**: Root HTML files (index.html, login.html) – Vite pages
-- **Styles**: css/ contains page styles; src/style.css defines the design
-  tokens (@theme block) that css/ references; src/ imports Tailwind and icons
+- **Pages**: Root HTML files (index.html, login.html, admin-login.html,
+  admin-home.html) – Vite pages
+- **Styles**: css/ holds one standalone stylesheet per page (index.css,
+  login.css, admin-login.css, admin-home.css; complete copies of each other —
+  keep shared changes in sync); src/style.css defines the design tokens
+  (@theme block) that css/ references; src/ imports Tailwind and icons
 - **Pages (Vue)**: src/*.js entry points mount one Vue component per page;
   src/App.vue, Index.vue, Admin.vue, AdminHome.vue hold only page-specific copy
 - **Shared components**: src/components/ – PageLayout (the two-panel page
@@ -30,7 +33,9 @@ TODO: one line per part: what it is responsible for.
 TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
 
 - Vite redirects the server root to login.html; successful login opens index.html
-- Pages load page-specific CSS and JavaScript and the shared src/main.js entry
+- Each page loads its own stylesheet (css/<page>.css) and its entry script
+  (src/<page>.js to mount Vue; js/login.js or js/admin.js additionally load
+  form behavior on the two login pages)
 - Vite processes Tailwind CSS and Bootstrap Icons for development and builds
 - js/login.js handles client-side validation and navigation
 - Playwright tests the pages served by Vite
