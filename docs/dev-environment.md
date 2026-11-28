@@ -83,5 +83,14 @@ TODO: problems that actually happened, each with its fix.
 - **404 Not Found**: Ensure `index.html` and `login.html` are in the project
   root.
 - **Yarn errors in container**: Run `docker compose exec app yarn install` to reinstall dependencies.
+- **`EACCES: permission denied` during `yarn install`**: the `/app/node_modules`
+  volume was created before the image pre-created it with the right owner.
+  Fix the existing volume once:
+  ```
+  docker compose exec -u root app sh -c "chown 1000:1000 /app/node_modules"
+  ```
+  (In `cmd.exe` use double quotes; `-c` is required.) Or rebuild so fresh
+  volumes are created with the right owner: `docker compose build`, then
+  `docker compose down -v && docker compose up -d` to replace the old volume.
 - **Docker Desktop not running**: Start Docker Desktop before running commands.
 - **Permission errors on Windows**: Docker isolates the environment; no admin rights needed inside containers.
