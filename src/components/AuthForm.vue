@@ -1,10 +1,20 @@
 <script setup>
 // The shared email/password login form. The markup is controlled by the page
-// scripts in js/*.js, which query these exact IDs; do not rename them here
-// and do not add Vue handlers — the scripts own the behaviour.
+// scripts in js/*.js, which query these exact IDs; do not rename them here.
+// The login behaviour (validation, submit, toggles) stays in the scripts;
+// Vue handlers are used only for the optional live-preview readout, enabled
+// per page with the live-preview prop.
+import { ref } from "vue";
+
 defineProps({
   formId: { type: String, required: true },
+  livePreview: { type: Boolean, default: false },
 });
+
+// Reactive mirrors of the field values, filled by the @input handlers below.
+// They feed only the live preview lines; the scripts never read them.
+const emailTyped = ref("");
+const passwordTyped = ref("");
 </script>
 
 <template>
@@ -23,7 +33,15 @@ defineProps({
         placeholder="you@example.com"
         aria-describedby="email-error"
         required
+        @input="emailTyped = $event.target.value"
       />
+      <p
+        v-if="livePreview && emailTyped"
+        class="mt-1 text-sm text-slate-500"
+        aria-live="polite"
+      >
+        Signing in as: {{ emailTyped }}
+      </p>
       <p class="field-error" id="email-error" aria-live="polite" hidden></p>
     </div>
 
@@ -38,6 +56,7 @@ defineProps({
           placeholder="Enter your password"
           aria-describedby="password-error"
           required
+          @input="passwordTyped = $event.target.value"
         />
         <button
           class="password-toggle"
@@ -49,6 +68,13 @@ defineProps({
           Show password
         </button>
       </div>
+      <p
+        v-if="livePreview && passwordTyped"
+        class="mt-1 text-sm text-slate-500"
+        aria-live="polite"
+      >
+        {{ passwordTyped.length >= 8 ? "Long password" : "Short password" }}
+      </p>
       <p class="field-error" id="password-error" aria-live="polite" hidden></p>
     </div>
 

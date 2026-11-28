@@ -17,7 +17,7 @@ import DemoAccount from "./components/DemoAccount.vue";
     card-title-id="admin-login-title"
     card-description="Enter your staff details to continue."
   >
-    <AuthForm form-id="admin-login-form" />
+    <AuthForm form-id="admin-login-form" live-preview />
 
     <DemoAccount
       toggle-label="Show demo admin account"

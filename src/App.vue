@@ -33,7 +33,7 @@ onMounted(() => {
     card-title-id="login-title"
     card-description="Enter your details to continue."
   >
-    <AuthForm form-id="login-form">
+    <AuthForm form-id="login-form" live-preview>
       <template #before-fields>
         <div class="field">
           <label for="role">I am logging in as</label>
