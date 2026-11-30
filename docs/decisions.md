@@ -238,3 +238,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   node:24-slim — cleaner for Playwright but deviates from the course's
   fixed node:24.22.1-alpine3.24 Dockerfile; filtering the favicon 404 in
   the tests — would have weakened a correct test instead of fixing the app.
+
+## 2026-11-30: Gap-filling screens in the Excalidraw blueprint
+
+- Decision: Add 12 screens to docs/mockups/blood_bank.excalidraw covering the blueprint's gaps — donor profile (large+phone), patient close-request (confirmation dialog + closed state), patient edit-request (large+phone),
+  password-reset and sign-up success states, donor empty results state (large+phone), and admin user-actions and request-close confirmations.
+- Why: The existing screens promised these flows (menu links, buttons) without showing them; a developer would have had to invent the UI. All screens are appended below the existing ones as clones of existing screens, append-only, verified against a pre-write backup (0 old elements modified, 0 overlaps).
+- Rejected: Screens 9-11 (center detail on map, English header, 404 page) —
+  proposed but the owner chose only suggestions 1-8.

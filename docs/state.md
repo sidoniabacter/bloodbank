@@ -7,6 +7,17 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- Gap-filling mockups, suggestions 1-8 (2026-11-30 session, third task): 12
+  screens appended below all existing content (rows y 13900-21700, x 100 and
+  1900/2000) — Donator PROFIL (large+phone), Pacient INCHIDERE CERERE
+  (confirmation dialog + closed state, large), Pacient EDITARE CERERE
+  (large+phone, form prefilled), Resetare parola LINK TRIMIS (large), Creare
+  cont CONT CREAT (large), Donator CERERI POTRIVITE fără rezultate
+  (large+phone), Admin UTILIZATORI panou de acțiuni (large), Admin CERERI
+  confirmare închidere (large). Each is a full clone of an existing screen
+  with text edits; append-only verified against the pre-write backup (delta
+  564, 0 old elements modified, 0 overlaps with old screens, content
+  spot-checks passed). The user reviewed and approved them (2026-11-30).
 - Playwright tests run in the Docker container (2026-11-30 session): system
   chromium baked into the image (`apk add --no-cache chromium` in
   .docker/Dockerfile, Option A — Playwright's downloaded Chromium targets
@@ -32,8 +43,8 @@ Update it at the end of a work session. Delete what is finished.
   chrome cloned from the admin panou frame (-1064,-747); phone chrome from the
   admin panou phone (-2545,9287). Append-only verified against the pre-write
   backup: delta 466 elements, 0 old elements modified, 0 overlaps, matrix
-  geometry-checked (27/27 cells correct), captions present. Uncommitted,
-  awaiting the user's visual check in Excalidraw.
+  geometry-checked (27/27 cells correct), captions present. Uncommitted;
+  the user reviewed and approved these screens afterwards.
 - Phone mockups for "Grupa de sange" (2026-11-30 session): 3 phone screens
   (390x844) appended below the desktop sets in the right column (row at
   y≈-2940, x 5677/7279/8883, captions "PHONE · Pacient, Apartinator / ...") —
