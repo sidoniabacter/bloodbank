@@ -219,3 +219,22 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   (`node_modules:/app/node_modules`) instead of the anonymous one, keeping the one-time ownership pre-creation in .docker/Dockerfile.
 - Why: The anonymous volume's lifecycle is tied to the container, so every `docker compose down` (or any container recreation, e.g. `up -d` after an image rebuild) wiped `node_modules` and forced a fresh `yarn install`. Proven by comparing the volume id before and after a down+up cycle. A named volume declared in compose.yaml survives down/up and rebuilds; verified the same volume returned with all 37 packages and `yarn dev` started without reinstall. The cost: the volume stays on disk after `down` until `docker compose down -v` or `docker volume prune`, and the 2026-11-06 "Isolate Docker dependencies" decision is updated by this one.
 - Rejected: Baking `yarn install` into the image — it would move the install into every rebuild and bloat the image; sharing the host's `node_modules` again — rejected already in 2026-11-06 for Windows/Linux package mismatch; keeping the anonymous volume with a documented "run yarn install after every down" step — it works, but the repeated reinstall was exactly the friction the change removes.
+
+## 2026-11-30: Playwright tests run in the container
+
+- Decision: Run the Playwright tests inside the Docker container with Yarn
+  (`docker compose exec app yarn test`), using Alpine's system chromium
+  baked into the image; bin/check no longer runs npm on the host.
+- Why: Follows the course rule that Node and Yarn run only in the container
+  and npm is never used on the host; the container's musl system cannot run
+  the Chromium that Playwright downloads (glibc), so the image installs the
+  distro's chromium and compose.yaml points Playwright at it through
+  CHROMIUM_EXECUTABLE_PATH. The move exposed a real 404 on /favicon.ico
+  that the container's Chromium surfaces and the bundled one did not; fixed
+  with a brand favicon.svg linked from all four pages. Cost: bin/check now
+  needs Docker Desktop running, and the image is ~100 MB larger.
+- Rejected: Playwright's downloaded Chromium — its builds target glibc and
+  do not start on musl Alpine; switching the image to Debian-based
+  node:24-slim — cleaner for Playwright but deviates from the course's
+  fixed node:24.22.1-alpine3.24 Dockerfile; filtering the favicon 404 in
+  the tests — would have weakened a correct test instead of fixing the app.

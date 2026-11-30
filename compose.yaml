@@ -7,6 +7,9 @@ services:
       NODE_ENV: development
       CHOKIDAR_USEPOLLING: true
       CHOKIDAR_INTERVAL: 100
+      # Playwright uses Alpine's system chromium in the container; unset on
+      # the host, where Playwright uses its own downloaded chromium.
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium-browser
     ports:
       - "5173:5173"
     volumes:

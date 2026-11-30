@@ -8,6 +8,12 @@ module.exports = defineConfig({
   // Resolve relative page URLs from the local Vite address.
   use: {
     baseURL: "http://127.0.0.1:4174",
+    // In the container, CHROMIUM_EXECUTABLE_PATH points at Alpine's system
+    // chromium (the Chromium Playwright downloads targets glibc, which musl
+    // Alpine cannot run). Unset on the host: use the downloaded chromium.
+    ...(process.env.CHROMIUM_EXECUTABLE_PATH
+      ? { launchOptions: { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } }
+      : {}),
   },
   // Start Vite for the test run and reuse it locally when possible.
   webServer: {

@@ -34,9 +34,11 @@ HTML files through `file://`.
 
 ### Browser tests:
 ```sh
-corepack yarn test
+docker compose exec app yarn test
 ```
-Playwright starts the Vite server automatically, or reuses one already running.
+Playwright runs in the Docker container (Docker Desktop must be running and
+the container up). It starts the Vite server inside the container
+automatically, or reuses one already running on port 4174.
 
 ### Production preview:
 ```sh
@@ -46,7 +48,7 @@ corepack yarn preview
 Open **http://localhost:5173/** in your browser. The preview serves the
 production build from `dist/`, and the root redirects to the login page.
 Stop the development server first if it is already using port 5173. Playwright
-tests are separate; run `corepack yarn test` to execute them.
+tests are separate; run `docker compose exec app yarn test` to execute them.
 
 ### Docker container:
 ```bash
@@ -55,8 +57,8 @@ docker compose exec app yarn install                  # Install dependencies
 docker compose exec app yarn dev --host              # Start Vite server
 ```
 Open **http://localhost:5173/** in your browser; it redirects to the login
-page. Run `corepack yarn test` from the host project folder to run Playwright
-tests.
+page. Run `docker compose exec app yarn test` to run Playwright tests in the
+container.
 
 ---
 ## Stop
@@ -80,6 +82,9 @@ TODO: problems that actually happened, each with its fix.
 
 ### Docker container:
 - **Port 5173 already in use**: Run `docker compose down` first, then restart.
+- **bin/check fails at "browser tests"**: Docker Desktop is not running or the
+  container is down. Start Docker Desktop, then `docker compose up -d`, and
+  run bin/check again; the tests run in the container.
 - **404 Not Found**: Ensure `index.html` and `login.html` are in the project
   root.
 - **Yarn errors in container**: Run `docker compose exec app yarn install` to reinstall dependencies.

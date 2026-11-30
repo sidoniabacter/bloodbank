@@ -14,8 +14,9 @@ complete and stays short, every document in docs/ has its line in AGENTS.md
 and every line points to a file that exists, CLAUDE.md and
 .github/copilot-instructions.md point to AGENTS.md instead of copying it.
 
-The login and index-page browser tests run with `yarn test` and are included in
-`bin/check`, so one command still answers "is it green?".
+The login and index-page browser tests run in the Docker container with
+`docker compose exec app yarn test` and are included in `bin/check`, so one
+command still answers "is it green?" (Docker Desktop must be running).
 
 ## Rules
 
@@ -48,10 +49,15 @@ processed. To check the login prototype manually:
 The credentials are public demo values checked in client-side JavaScript, not
 real authentication.
 
-Run `yarn test` to test Tailwind and Bootstrap Icons loading, login validation,
-credential handling, field-error clearing, demo-account disclosure, password
-visibility, navigation, and browser/page errors. Playwright starts a dedicated
-Vite server on port 4174, or reuses one already running on that port.
+Run `docker compose exec app yarn test` (Yarn in the container, per the
+course rule: never npm on the host) to test Tailwind and Bootstrap Icons
+loading, login validation, credential handling, field-error clearing,
+demo-account disclosure, password visibility, navigation, and browser/page
+errors. Playwright starts a dedicated Vite server on port 4174 inside the
+container, or reuses one already running on that port. The tests use the
+system chromium installed in the image (CHROMIUM_EXECUTABLE_PATH in
+compose.yaml); the Chromium that Playwright downloads does not run on
+Alpine.
 The suite verifies that `/` redirects to `/login.html` and that successful
 demo login opens `/index.html`.
 

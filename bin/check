@@ -131,15 +131,12 @@ done
 #     fail "lint or tests"
 #   fi
 echo "Project"
-if [ "$OS" = "Windows_NT" ]; then
-  npm.cmd test
-else
-  npm test
-fi
+# Tests run inside the container, with the course's Yarn; never npm on the host.
+docker compose exec -T app yarn test
 if [ "$?" -eq 0 ]; then
   ok "browser tests"
 else
-  fail "browser tests"
+  fail "browser tests (Docker Desktop running? container up? try: docker compose up -d)"
 fi
 
 # --- Result -------------------------------------------------------------------
