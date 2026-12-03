@@ -246,3 +246,24 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Why: The existing screens promised these flows (menu links, buttons) without showing them; a developer would have had to invent the UI. All screens are appended below the existing ones as clones of existing screens, append-only, verified against a pre-write backup (0 old elements modified, 0 overlaps).
 - Rejected: Screens 9-11 (center detail on map, English header, 404 page) —
   proposed but the owner chose only suggestions 1-8.
+
+## 2026-12-02: Phone screens for the desktop-only screens
+
+- Decision: Add 6 phone screens (390x844) below all existing content in
+  docs/mockups/blood_bank.excalidraw for the large screens that had no phone
+  counterpart — Pacient close-request confirmation dialog and closed state,
+  Admin user-actions panel and request-close confirmation, and the sign-up
+  and password-reset success states.
+
+- Why: Completes the large+phone pairing so a developer building the mobile
+  layout has a reference for every screen. The append was verified against a
+  pre-write backup (183 elements added, 0 old elements modified, 0 overlaps).
+  The cost is a larger canvas and one more row to navigate; the backup file
+  (blood_bank.backup-2026-12-02-phone-gap-screens.excalidraw) can be deleted
+  after the visual check.
+
+- Rejected: Partial coverage (dialogs only, skipping the near-empty success
+  states) — proposed by the agent but the owner chose all 6. Scaling the
+  large screens' content down to phone width — text would have become
+  unreadable (~4 px), so the content was relaid out at phone scale instead,
+  with chrome cloned from the existing phone screens.

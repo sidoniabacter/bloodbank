@@ -7,6 +7,22 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- Phone screens for the 6 desktop-only gap screens (2026-12-02 session): 6
+  phone screens (390x844, newest convention) appended in a row below all
+  existing content (captions y 22970, frames y 23000, x 100/760/1420/2080/
+  2740/3400) — Pacient INCHIDERE CERERE confirmare (dialog card, stacked
+  buttons), Pacient CERERE INCHISA (closed badge, full progress, activity box,
+  Publică din nou), Admin UTILIZATORI panou de acțiuni (user list + bottom
+  sheet on warn-yellow with role select and Șterge/Anulează), Admin CERERI
+  confirmare închidere (#REQ-103 dialog), Creare cont CONT CREAT and Resetare
+  parola LINK TRIMIS (auth chrome cloned from the SMALL sign-up/recovery
+  phones, green success box with ✓, brand CTA). Captions follow the
+  "PHONE · <role> / <screen>" pattern. Append-only, verified against the
+  pre-write backup (183 elements added, 0 old elements modified, 0 overlaps,
+  unique ids/indices/seeds). Backup kept at
+  docs/mockups/blood_bank.backup-2026-12-02-phone-gap-screens.excalidraw.
+  Uncommitted; awaiting the user's visual check in Excalidraw. A decisions.md
+  draft for this addition is in chat, not yet written by the user.
 - Gap-filling mockups, suggestions 1-8 (2026-11-30 session, third task): 12
   screens appended below all existing content (rows y 13900-21700, x 100 and
   1900/2000) — Donator PROFIL (large+phone), Pacient INCHIDERE CERERE
