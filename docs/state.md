@@ -7,6 +7,19 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- Sign-up and recovery pages (2026-12-04 session): signup.html,
+  signup-success.html, recovery.html, recovery-sent.html render
+  src/Signup.vue, SignupSuccess.vue, Recovery.vue, RecoverySent.vue (entries
+  src/signup.js etc.), with Romanian copy from the mockups. Forms bind with
+  v-model, validate natively, and hand the typed e-mail to their success page
+  through src/lib/demo-flow.js (sessionStorage, display only). The success
+  pages fall back to nume@exemplu.ro on direct visits. One shared stylesheet
+  css/signup-recovery.css serves all four pages. login.html now links to
+  signup.html and recovery.html (the previous placeholder hrefs).
+- Verified 2026-12-04: yarn build green (4 new bundles); 5 new Playwright
+  tests in tests/signup-recovery.spec.js; screenshots of all four pages at
+  375 px and 1280 px compared against the mockups; bin/check green with the
+  6 pre-existing warnings.
 - Prototype app page (2026-12-04 session): app.html renders
   src/AppScreens.vue (entry src/app.js, stylesheet css/app.css), where a
   screen menu switches three mockup screens — src/views/DonorRequests.vue,

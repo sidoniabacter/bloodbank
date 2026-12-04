@@ -64,9 +64,7 @@ onMounted(() => {
       <span>Password for all: <code>GiveLife2026</code></span>
     </DemoAccount>
 
-    <!-- Placeholder destination: the sign-up page is not built yet
-         (mockups only). Do not point it at a real URL until one exists. -->
-    <a class="secondary-link" href="#">Nu ai cont? Creează un cont</a>
+    <a class="secondary-link" href="signup.html">Nu ai cont? Creează un cont</a>
   </PageLayout>
 </template>
 

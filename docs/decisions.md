@@ -292,3 +292,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   building simple recovery.html/sign-up.html now (out of scope by owner
   choice); leaving the notice in the description (tests pinned it there and
   the mockup text would be lost).
+
+## 2026-12-04: One shared stylesheet for the sign-up and recovery pages
+
+- Decision: Build the four sign-up/recovery pages (signup, signup-success, recovery, recovery-sent) on a single shared stylesheet, css/signup-recovery.css, instead of one standalone copy per page.
+
+- Why: These four pages share one visual design and one demo flow (sessionStorage handoff through src/lib/demo-flow.js), so a shared file gives a single edit point instead of four copies that must be kept in sync — the exact drift problem the 2026-11-23 "Separate stylesheet per page" decision created for the other four pages. The cost: this reopens part of that decision; the signup/recovery pages can no longer be styled independently of each other.
+
+- Rejected: Four separate stylesheet copies matching the 2026-11-23 pattern — it would preserve consistency with the older decision but reintroduces four-fold duplication for pages that are near-identical; putting the styles into src/style.css — would mix page-specific styles with the global design tokens.
