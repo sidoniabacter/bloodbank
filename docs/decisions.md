@@ -300,3 +300,11 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Why: These four pages share one visual design and one demo flow (sessionStorage handoff through src/lib/demo-flow.js), so a shared file gives a single edit point instead of four copies that must be kept in sync — the exact drift problem the 2026-11-23 "Separate stylesheet per page" decision created for the other four pages. The cost: this reopens part of that decision; the signup/recovery pages can no longer be styled independently of each other.
 
 - Rejected: Four separate stylesheet copies matching the 2026-11-23 pattern — it would preserve consistency with the older decision but reintroduces four-fold duplication for pages that are near-identical; putting the styles into src/style.css — would mix page-specific styles with the global design tokens.
+
+## 2026-12-04: Remove the prototype app screens
+
+- Decision: Delete the "Open the app" button from Index.vue and the entire app.html prototype wired to it — app.html, src/AppScreens.vue, src/app.js, css/app.css, the three src/views/ screens (DonorRequests, PatientCreateRequest, AdminRequests), the ScreenMenu/StatusBadge/RequestCard/RequestRow/EmptyState components, tests/app-screens.spec.js, and the "app" build input in vite.config.js.
+
+- Why: The owner is reworking the post-login home page and did not want the prototype in the way; the screens were a demo of the mockups, and the Excalidraw blueprint still documents those behaviors. The cost: the v-if screen-switching demo and its 10 Playwright tests are gone, so the spec behaviors in docs/specs/ are no longer exercised in code, and the 2026-12-04 "Prototype app screens with v-if switching" decision is now superseded for the removed parts (the v-model part of that decision stays, since AuthForm.vue keeps it).
+
+- Rejected: Hiding the button instead of deleting (the owner explicitly chose deletion, and a dead page behind a hidden link would rot); also deleting src/App.vue (rejected because it renders login.html — the donor login page — and removing it would break the login flow); deleting the three specs in docs/specs/ and the historical entries in docs/decisions.md (rejected: specs describe mockup behaviors that may be rebuilt, and old decision entries are never rewritten).

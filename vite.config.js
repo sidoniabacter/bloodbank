@@ -43,7 +43,6 @@ export default defineConfig({
         login: resolve(root, "login.html"),
         adminLogin: resolve(root, "admin-login.html"),
         adminHome: resolve(root, "admin-home.html"),
-        app: resolve(root, "app.html"),
         signup: resolve(root, "signup.html"),
         signupSuccess: resolve(root, "signup-success.html"),
         recovery: resolve(root, "recovery.html"),
