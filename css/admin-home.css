@@ -169,6 +169,13 @@ input {
   line-height: 1.6;
 }
 
+.login-notice {
+  margin: -18px 0 30px;
+  color: var(--color-brand-dark);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 #login-form,
 #admin-login-form {
   display: grid;
@@ -277,6 +284,24 @@ input {
 .field-error[hidden],
 .form-message[hidden] {
   display: none;
+}
+
+.forgot-link {
+  justify-self: end;
+  color: var(--color-brand-dark);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.forgot-link:hover {
+  color: var(--color-brand);
+}
+
+.forgot-link:focus-visible {
+  border-radius: 3px;
+  outline: 3px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
+  outline-offset: 4px;
 }
 
 .login-button {

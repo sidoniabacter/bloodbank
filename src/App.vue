@@ -35,7 +35,8 @@ onMounted(() => {
     card-eyebrow="Welcome back"
     card-title="Sign in to your account"
     card-title-id="login-title"
-    :card-description="DEMO_LOGIN_NOTICE"
+    card-description="Enter your details to continue."
+    :card-notice="DEMO_LOGIN_NOTICE"
   >
     <AuthForm form-id="login-form" live-preview>
       <template #before-fields>
@@ -62,6 +63,10 @@ onMounted(() => {
       <span>Apartinator: <code>apartinator@bloodbank.test</code></span>
       <span>Password for all: <code>GiveLife2026</code></span>
     </DemoAccount>
+
+    <!-- Placeholder destination: the sign-up page is not built yet
+         (mockups only). Do not point it at a real URL until one exists. -->
+    <a class="secondary-link" href="#">Nu ai cont? Creează un cont</a>
   </PageLayout>
 </template>
 

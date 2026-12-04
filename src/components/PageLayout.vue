@@ -14,6 +14,9 @@ defineProps({
   cardTitle: { type: String, required: true },
   cardTitleId: { type: String, required: true },
   cardDescription: { type: String, required: true },
+  // Optional small warning line under the description (the browser-only
+  // demo notice on the two login pages).
+  cardNotice: { type: String, default: "" },
 });
 </script>
 
@@ -32,6 +35,7 @@ defineProps({
         <p class="eyebrow">{{ cardEyebrow }}</p>
         <h2 :id="cardTitleId">{{ cardTitle }}</h2>
         <p class="login-description">{{ cardDescription }}</p>
+        <p v-if="cardNotice" class="login-notice">{{ cardNotice }}</p>
         <slot></slot>
         <slot name="card-foot"></slot>
       </div>

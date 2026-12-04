@@ -73,10 +73,13 @@ test("the admin link opens the admin login with labeled fields", async ({
 test("labels admin sign-in as a demo prototype", async ({ page }) => {
   await page.goto("/admin-login.html");
 
-  await expect(page.locator(".login-description")).toContainText(
+  await expect(page.locator(".login-description")).toHaveText(
+    "Enter your staff details to continue.",
+  );
+  await expect(page.locator(".login-notice")).toContainText(
     "Demo prototype only",
   );
-  await expect(page.locator(".login-description")).toContainText(
+  await expect(page.locator(".login-notice")).toContainText(
     "no credentials are sent to a server",
   );
 });

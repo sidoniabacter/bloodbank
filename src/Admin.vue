@@ -16,7 +16,8 @@ import { DEMO_LOGIN_NOTICE } from "./lib/app-config.js";
     card-eyebrow="Admin sign in"
     card-title="Sign in as administrator"
     card-title-id="admin-login-title"
-    :card-description="DEMO_LOGIN_NOTICE"
+    card-description="Enter your staff details to continue."
+    :card-notice="DEMO_LOGIN_NOTICE"
   >
     <AuthForm form-id="admin-login-form" live-preview />
 

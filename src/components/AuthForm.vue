@@ -76,6 +76,9 @@ const passwordTyped = ref("");
         {{ passwordTyped.length >= 8 ? "Long password" : "Short password" }}
       </p>
       <p class="field-error" id="password-error" aria-live="polite" hidden></p>
+      <!-- Placeholder destination: the recovery page is not built yet
+           (mockups only). Do not point it at a real URL until one exists. -->
+      <a class="forgot-link" href="#">Ai uitat parola?</a>
     </div>
 
     <p

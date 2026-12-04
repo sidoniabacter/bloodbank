@@ -279,3 +279,16 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
 - Decision: Add app.html rendering src/AppScreens.vue, where a screen menu switches three mockup screens (donor matched requests, patient create request, admin requests panel) with v-if — no Vue Router — and AuthForm.vue fields bind with v-model while js/login.js keeps owning submit, validation, and toggles.
 - Why: Status 1 requires at least three mockup screens with reactivity (v-model, v-for from a ref array, v-if, events) and explicitly no Router for now; keeping the login behaviour in js/ preserves the 22 existing Playwright tests and the ownership decisions from 2026-11-21/23/28. The cost: screen state is per-screen (not shared), app.css is a fifth stylesheet, and AuthForm refs go stale if a script ever writes to the fields programmatically (it does not today).
 - Rejected: Vue Router with one route per screen (rejected for now — the Status 1 checklist the owner follows says "Fără Router"); moving login validation into Vue (rejected in 2026-11-21, regression risk); sharing one request array between the three screens (would make the donor screen change under the user after actions elsewhere and contradicts "screens hold their own state").
+
+## 2026-12-04: Login pages match the mockups
+
+- Decision: Bring login.html and admin-login.html to the mockup layout — mockup
+  description texts, "Ai uitat parola?" and "Nu ai cont? Creează un cont" as
+  placeholder links — while keeping the demo-only notice on a separate line.
+- Why: The mockups are the blueprint for the screens; the notice from the
+  GitHub Pages decision stays visible but no longer replaces the mockup copy.
+  The cost is two dead links until the sign-up/recovery pages are built.
+- Rejected: Replacing the notice entirely (it was added on purpose for Pages);
+  building simple recovery.html/sign-up.html now (out of scope by owner
+  choice); leaving the notice in the description (tests pinned it there and
+  the mockup text would be lost).

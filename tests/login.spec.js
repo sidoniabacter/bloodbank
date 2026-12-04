@@ -22,10 +22,13 @@ test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
-  await expect(page.locator(".login-description")).toContainText(
+  await expect(page.locator(".login-description")).toHaveText(
+    "Enter your details to continue.",
+  );
+  await expect(page.locator(".login-notice")).toContainText(
     "Demo prototype only",
   );
-  await expect(page.locator(".login-description")).toContainText(
+  await expect(page.locator(".login-notice")).toContainText(
     "no credentials are sent to a server",
   );
 
