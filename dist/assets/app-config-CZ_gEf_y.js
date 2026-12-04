@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-B8xr6ykz.js";function t(){try{return window.localStorage.getItem(i)}catch{return null}}function n(e){if(r[e])try{window.localStorage.setItem(i,e)}catch{}}var r,i,a=e((()=>{r={donator:`Donator`,pacient:`Pacient`,apartinator:`Apartinator`},i=`bloodbank_role`}));export{n as i,t as n,a as r,r as t};
