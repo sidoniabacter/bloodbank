@@ -267,3 +267,9 @@ Rejected: Keep the interaction states desktop-only; phone versions were requeste
   large screens' content down to phone width — text would have become
   unreadable (~4 px), so the content was relaid out at phone scale instead,
   with chrome cloned from the existing phone screens.
+
+## 2026-12-04: GitHub Pages demo deployment
+
+- Decision: Keep GitHub Pages as the project host, build `dist` in Actions, and clearly label both login pages as browser-only demos.
+- Why: This meets the project’s Pages requirement, avoids tracking generated build output, and clarifies that the login forms do not send credentials to a server. The cost is a more involved Actions workflow and less production-like login copy. [The exact reason Google Safe Browsing flagged the URL is unknown; the notice does not guarantee removal.]
+- Rejected: Committing `dist`, replacing Pages with localhost, or asking visitors to bypass Chrome’s warning; these would respectively reintroduce generated files, fail the Pages requirement, or undermine browser protection.
