@@ -30,7 +30,12 @@ function redirectRootToLogin() {
 }
 
 export default defineConfig({
-  plugins: [redirectRootToLogin(), tailwindcss(), vue({ features: { optionsAPI: false } })],
+  base: "./",
+  plugins: [
+    redirectRootToLogin(),
+    tailwindcss(),
+    vue({ features: { optionsAPI: false } }),
+  ],
   build: {
     rollupOptions: {
       input: {
