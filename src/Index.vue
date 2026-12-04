@@ -29,6 +29,7 @@ onMounted(() => {
     <p class="role-note" aria-label="Signed in role">
       Signed in as: <strong>{{ roleLabel }}</strong>
     </p>
-    <a class="login-button home-button" href="login.html">Return to login</a>
+    <a class="login-button home-button" href="app.html">Open the app</a>
+    <a class="secondary-link" href="login.html">Return to login</a>
   </PageLayout>
 </template>

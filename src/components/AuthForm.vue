@@ -11,8 +11,8 @@ defineProps({
   livePreview: { type: Boolean, default: false },
 });
 
-// Reactive mirrors of the field values, filled by the @input handlers below.
-// They feed only the live preview lines; the scripts never read them.
+// Field state kept with v-model. It feeds only the live preview lines; the
+// scripts read the fields from the DOM and never read these refs.
 const emailTyped = ref("");
 const passwordTyped = ref("");
 </script>
@@ -33,7 +33,7 @@ const passwordTyped = ref("");
         placeholder="you@example.com"
         aria-describedby="email-error"
         required
-        @input="emailTyped = $event.target.value"
+        v-model.trim="emailTyped"
       />
       <p
         v-if="livePreview && emailTyped"
@@ -56,7 +56,7 @@ const passwordTyped = ref("");
           placeholder="Enter your password"
           aria-describedby="password-error"
           required
-          @input="passwordTyped = $event.target.value"
+          v-model="passwordTyped"
         />
         <button
           class="password-toggle"
