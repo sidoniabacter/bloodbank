@@ -4,6 +4,7 @@
 import PageLayout from "./components/PageLayout.vue";
 import AuthForm from "./components/AuthForm.vue";
 import DemoAccount from "./components/DemoAccount.vue";
+import { DEMO_LOGIN_NOTICE } from "./lib/app-config.js";
 </script>
 
 <template>
@@ -15,7 +16,7 @@ import DemoAccount from "./components/DemoAccount.vue";
     card-eyebrow="Admin sign in"
     card-title="Sign in as administrator"
     card-title-id="admin-login-title"
-    card-description="Enter your staff details to continue."
+    :card-description="DEMO_LOGIN_NOTICE"
   >
     <AuthForm form-id="admin-login-form" live-preview />
 

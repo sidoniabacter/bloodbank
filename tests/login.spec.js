@@ -22,6 +22,12 @@ test("opens the root at login and loads Bootstrap Icons", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Sign in to your account" }),
   ).toBeVisible();
+  await expect(page.locator(".login-description")).toContainText(
+    "Demo prototype only",
+  );
+  await expect(page.locator(".login-description")).toContainText(
+    "no credentials are sent to a server",
+  );
 
   const icon = page.locator(".brand .bi-heart-pulse");
 

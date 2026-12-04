@@ -70,6 +70,17 @@ test("the admin link opens the admin login with labeled fields", async ({
   await expect(loginButton).toBeDisabled();
 });
 
+test("labels admin sign-in as a demo prototype", async ({ page }) => {
+  await page.goto("/admin-login.html");
+
+  await expect(page.locator(".login-description")).toContainText(
+    "Demo prototype only",
+  );
+  await expect(page.locator(".login-description")).toContainText(
+    "no credentials are sent to a server",
+  );
+});
+
 test("the admin page has no role dropdown", async ({ page }) => {
   await page.goto("/admin-login.html");
 

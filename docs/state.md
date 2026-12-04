@@ -7,6 +7,10 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
+- GitHub Pages Safe Browsing warning (2026-12-04): latest Pages deployment
+  succeeded (run 6). Added a visible demo-only notice to both login pages and
+  focused tests (23 passed; production build passed). These changes are local;
+  Google Safe Browsing still needs to reassess the deployed site.
 - Phone screens for the 6 desktop-only gap screens (2026-12-02 session): 6
   phone screens (390x844, newest convention) appended in a row below all
   existing content (captions y 22970, frames y 23000, x 100/760/1420/2080/

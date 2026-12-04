@@ -5,7 +5,11 @@ import { onMounted } from "vue";
 import PageLayout from "./components/PageLayout.vue";
 import AuthForm from "./components/AuthForm.vue";
 import DemoAccount from "./components/DemoAccount.vue";
-import { getSavedRole, saveRole } from "./lib/app-config.js";
+import {
+  DEMO_LOGIN_NOTICE,
+  getSavedRole,
+  saveRole,
+} from "./lib/app-config.js";
 
 onMounted(() => {
   const roleSelect = document.querySelector("#role");
@@ -31,7 +35,7 @@ onMounted(() => {
     card-eyebrow="Welcome back"
     card-title="Sign in to your account"
     card-title-id="login-title"
-    card-description="Enter your details to continue."
+    :card-description="DEMO_LOGIN_NOTICE"
   >
     <AuthForm form-id="login-form" live-preview>
       <template #before-fields>

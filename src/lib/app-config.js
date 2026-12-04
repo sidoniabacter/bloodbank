@@ -12,6 +12,11 @@ export const ROLE_LABELS = {
 // Key under which the chosen role is remembered between pages.
 export const STORAGE_KEY = "bloodbank_role";
 
+// Shown on both sign-in pages to make the browser-only prototype explicit.
+export const DEMO_LOGIN_NOTICE =
+  "Demo prototype only. Sign-in is simulated in this browser; " +
+  "no credentials are sent to a server. Do not enter a real password.";
+
 // Reads the saved role from localStorage; returns null if none was saved
 // or if localStorage is unavailable.
 export function getSavedRole() {
